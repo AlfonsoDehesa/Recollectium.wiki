@@ -250,6 +250,7 @@ Parameters:
 |---|---:|---|---|
 | `query` | Yes | none | Natural language search text. Must be non-empty. |
 | `type` | No | all user types | Optional user memory bucket filter. Usually omit this first. |
+| `limit` | No | `10` | Maximum number of ranked results. |
 | `include_archived` | No | `false` | Include archived memories in results. |
 
 Side effects: none.
@@ -304,6 +305,7 @@ Parameters:
 | `query` | Yes | none | Natural language search text. Must be non-empty. |
 | `workspace_uid` | Yes | none | Workspace UID to search. Aliases resolve through Core. |
 | `type` | No | all workspace types | Optional workspace memory bucket filter. |
+| `limit` | No | `10` | Maximum number of ranked results. |
 | `include_archived` | No | `false` | Include archived memories in results. |
 
 Side effects: none.
