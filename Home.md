@@ -17,20 +17,20 @@ Recollectium is not just a helper database for one agent. It is a portable memor
 
 ## Start here
 
-- [Quick Start](Quick-Start.md): install, initialize, add memories, search, and start services.
-- [Installation](Installation.md): one-command install, package-manager installs, development install, upgrade, and uninstall.
-- [Concepts](Concepts.md): user memory, workspace memory, semantic recall, aliases, and embeddings.
-- [CLI Reference](CLI-Reference.md): all commands and flags.
-- [API Reference](API-Reference.md): local HTTP API calls, parameters, responses, and errors.
-- [MCP Server](MCP-Server.md): MCP modes and tool contracts.
-- [Troubleshooting](Troubleshooting.md): common install, PATH, config, service, API, and MCP fixes.
+- [[Quick-Start|Quick Start]]: install, initialize, add memories, search, and start services.
+- [[Installation|Installation]]: one-command install, package-manager installs, development install, upgrade, and uninstall.
+- [[Concepts|Concepts]]: user memory, workspace memory, semantic recall, aliases, and embeddings.
+- [[CLI-Reference|CLI Reference]]: all commands and flags.
+- [[API-Reference|API Reference]]: local HTTP API calls, parameters, responses, and errors.
+- [[MCP-Server|MCP Server]]: MCP modes and tool contracts.
+- [[Troubleshooting|Troubleshooting]]: common install, PATH, config, service, API, and MCP fixes.
 
 ## Repo docs that stay canonical
 
 Some documents are contracts for implementers and should be treated as canonical:
 
-- [Local service API](../local-service-api.md)
+- [[../local-service-api|Local service API]]
 - [OpenAPI JSON](../local-service-openapi.json)
-- [OpenCode adapter contract](../opencode-adapter-contract.md)
-- [Security policy](../../SECURITY.md)
-- [Contributing guide](../../CONTRIBUTING.md)
+- [[../opencode-adapter-contract|OpenCode adapter contract]]
+- [[../../SECURITY|Security policy]]
+- [[../../CONTRIBUTING|Contributing guide]]

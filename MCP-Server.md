@@ -147,7 +147,7 @@ For same-machine stdio clients, compatibility is normally handled by the MCP ini
 
 Adapters should autodiscover Recollectium after the host application loads the plugin when the adapter and Core run on the same machine. Users should not need to manually configure host, port, PID file, runtime path, or service type for that local path. If local autodiscovery reports `not_running`, the plugin should attempt the right local startup path and then rerun discovery before guiding the user. For an HTTP API adapter, that startup path is `recollectium service start api`. For a managed MCP adapter, it is `recollectium service start mcp`. For a stdio MCP client, the client should spawn `recollectium mcp-stdio` directly.
 
-Private-network split-machine Core instances are different: the user points the plugin at the Core base URL in plugin config, and the adapter validates that configured endpoint by calling `/v1/health`, `/v1/version`, and `/v1/capabilities` when using the HTTP API path. Host-level plugin registration remains outside Recollectium Core. See [OpenCode adapter contract](../opencode-adapter-contract.md) for the adapter contract and workspace UID rules.
+Private-network split-machine Core instances are different: the user points the plugin at the Core base URL in plugin config, and the adapter validates that configured endpoint by calling `/v1/health`, `/v1/version`, and `/v1/capabilities` when using the HTTP API path. Host-level plugin registration remains outside Recollectium Core. See [[../opencode-adapter-contract|OpenCode adapter contract]] for the adapter contract and workspace UID rules.
 
 ## Response format
 
@@ -626,7 +626,7 @@ Memory tools still use embeddings through Core:
 - `search_user_memory` and `search_workspace_memory` use semantic search.
 - Core handles provider readiness, model availability, stale-profile checks, and re-embedding errors.
 
-For embedding status, recent jobs, or one job by ID, use the API endpoints documented in [API Reference](API-Reference.md) or the matching CLI commands:
+For embedding status, recent jobs, or one job by ID, use the API endpoints documented in [[API-Reference|API Reference]] or the matching CLI commands:
 
 ```bash
 recollectium embedding-status
@@ -914,7 +914,7 @@ Alias conflict:
 
 ## Security reminder
 
-See [Security policy](../../SECURITY.md) for the full v1 security model.
+See [[../../SECURITY|Security policy]] for the full v1 security model.
 
 - MCP stdio mode is local to the client process that starts it.
 - Managed MCP service mode is local-first and intended for single-machine use.

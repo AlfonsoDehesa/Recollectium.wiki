@@ -293,7 +293,7 @@ Configuration commands inspect and modify the JSON config file.
 | `config edit` | Opens the config file in `$EDITOR`, creating it first if needed. |
 | `config reset` | Replaces the config file with built-in defaults. |
 
-Supported keys are listed in [Configuration](Configuration.md).
+Supported keys are listed in [[Configuration|Configuration]].
 
 ## service
 
