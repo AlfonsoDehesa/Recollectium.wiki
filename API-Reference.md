@@ -117,7 +117,7 @@ Adapters should validate the target service before enabling Recollectium-backed 
 
 Adapters should autodiscover Recollectium after the host application loads the plugin when the adapter and Core run on the same machine. Users should not need to manually configure host, port, PID file, runtime path, or service type for that local path. If local autodiscovery reports `not_running`, the plugin should attempt `recollectium service start api` and then rerun discovery before guiding the user.
 
-Private-network split-machine Core instances are different: the user points the plugin at the Core base URL in plugin config, and the adapter validates that configured endpoint by calling `/v1/health`, `/v1/version`, and `/v1/capabilities`. Host-level plugin registration remains outside Recollectium Core. See [[../opencode-adapter-contract|OpenCode adapter contract]] for the adapter contract and workspace UID rules.
+Private-network split-machine Core instances are different: the user points the plugin at the Core base URL in plugin config, and the adapter validates that configured endpoint by calling `/v1/health`, `/v1/version`, and `/v1/capabilities`. Host-level plugin registration remains outside Recollectium Core. See [OpenCode adapter contract](../opencode-adapter-contract) for the adapter contract and workspace UID rules.
 
 ## Response format
 
@@ -991,7 +991,7 @@ Unsupported route/method:
 
 ## Security reminder
 
-See [[../../SECURITY|Security policy]] for the full v1 security model.
+See [Security policy](../../SECURITY) for the full v1 security model.
 
 - This service is local-first and intended for single-machine use.
 - Default bind is `127.0.0.1` on port `8765`.

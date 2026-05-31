@@ -1,6 +1,6 @@
 # Features and Commands
 
-This page gives a practical map of what Recollectium can do across CLI, API, and MCP. For exhaustive command examples, see [[CLI-Reference|CLI Reference]]. For endpoint payloads, see [[API-Reference|API Reference]]. For MCP tool contracts, see [[MCP-Server|MCP Server]].
+This page gives a practical map of what Recollectium can do across CLI, API, and MCP. For exhaustive command examples, see [CLI Reference](CLI-Reference). For endpoint payloads, see [API Reference](API-Reference). For MCP tool contracts, see [MCP Server](MCP-Server).
 
 ## Memory operations
 

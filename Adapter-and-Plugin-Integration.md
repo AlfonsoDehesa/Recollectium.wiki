@@ -1,6 +1,6 @@
 # Adapter and Plugin Integration
 
-This page gives the practical integration path for adapters and plugins. The canonical contract remains in the repo at [[https://github.com/AlfonsoDehesa/Recollectium/blob/main/docs/opencode-adapter-contract|docs/opencode-adapter-contract]].
+This page gives the practical integration path for adapters and plugins. The canonical contract remains in the repo at [docs/opencode-adapter-contract](https://github.com/AlfonsoDehesa/Recollectium/blob/main/docs/opencode-adapter-contract).
 
 ## Adapter responsibilities
 
