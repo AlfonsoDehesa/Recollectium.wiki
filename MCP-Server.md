@@ -712,10 +712,10 @@ Example result:
       "dimensions": 512,
       "version": "1",
       "profile": "builtin-fastembed-jina-v2-small-en-v1",
+      "max_tokens": 8192,
       "chunk_tokens": 6144,
       "chunk_overlap_tokens": 512,
       "query_prompt_policy": "raw",
-      "max_tokens": 8192
     },
     "error_message": null,
     "created_at": "2026-05-18T12:34:56+00:00",
@@ -757,10 +757,10 @@ Example result:
     "dimensions": 512,
     "version": "1",
     "profile": "builtin-fastembed-jina-v2-small-en-v1",
+    "max_tokens": 8192,
     "chunk_tokens": 6144,
     "chunk_overlap_tokens": 512,
     "query_prompt_policy": "raw",
-    "max_tokens": 8192
   },
   "error_message": null,
   "created_at": "2026-05-18T12:34:56+00:00",
