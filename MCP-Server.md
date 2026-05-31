@@ -240,7 +240,7 @@ When a client or adapter also uses the HTTP validation path, call the discovered
 
 ### Memory operations
 
-#### `search_user_memory(query, type=None, limit=10)`
+#### `search_user_memory(query, type=None, limit=10, include_archived=False)`
 
 Purpose: semantic search in user-space memories only.
 
@@ -250,7 +250,7 @@ Parameters:
 |---|---:|---|---|
 | `query` | Yes | none | Natural language search text. Must be non-empty. |
 | `type` | No | all user types | Optional user memory bucket filter. Usually omit this first. |
-| `limit` | No | `10` | Maximum number of ranked results. |
+| `include_archived` | No | `false` | Include archived memories in results. |
 
 Side effects: none.
 
@@ -262,7 +262,8 @@ Example tool arguments:
 {
   "query": "editor preferences",
   "type": "preference",
-  "limit": 5
+  "limit": 5,
+  "include_archived": false
 }
 ```
 
@@ -292,7 +293,7 @@ Example result:
 ]
 ```
 
-#### `search_workspace_memory(query, workspace_uid, type=None, limit=10)`
+#### `search_workspace_memory(query, workspace_uid, type=None, limit=10, include_archived=False)`
 
 Purpose: semantic search in one workspace UID only.
 
@@ -303,7 +304,7 @@ Parameters:
 | `query` | Yes | none | Natural language search text. Must be non-empty. |
 | `workspace_uid` | Yes | none | Workspace UID to search. Aliases resolve through Core. |
 | `type` | No | all workspace types | Optional workspace memory bucket filter. |
-| `limit` | No | `10` | Maximum number of ranked results. |
+| `include_archived` | No | `false` | Include archived memories in results. |
 
 Side effects: none.
 
@@ -316,7 +317,8 @@ Example tool arguments:
   "query": "sqlite migration decision",
   "workspace_uid": "recollectium",
   "type": "decision",
-  "limit": 5
+  "limit": 5,
+  "include_archived": false
 }
 ```
 
@@ -346,7 +348,7 @@ Example result:
 ]
 ```
 
-#### `add_memory(space, type, content, workspace_uid=None)`
+#### `add_memory(space, type, content, workspace_uid=None, metadata=None, source=None, confidence=None, sensitivity=None)`
 
 Purpose: create one memory and store an embedding for semantic search.
 
@@ -358,6 +360,10 @@ Parameters:
 | `type` | Yes | none | Memory bucket. User and workspace spaces have different valid buckets. |
 | `content` | Yes | none | Text to store and embed. Must be non-empty. |
 | `workspace_uid` | Required for workspace, forbidden for user | `null` | Workspace UID for workspace memories. |
+| `metadata` | No | `{}` | JSON object metadata. Pass as a JSON string. |
+| `source` | No | `null` | Source label for where the memory came from. |
+| `confidence` | No | `null` | Confidence score from `0.0` to `1.0`. |
+| `sensitivity` | No | `null` | Sensitivity label for privacy-aware handling. |
 
 Side effects:
 
@@ -441,9 +447,9 @@ Example result:
 }
 ```
 
-#### `update_memory(id, type=None, content=None)`
+#### `update_memory(id, type=None, content=None, metadata=None, source=None, confidence=None, sensitivity=None)`
 
-Purpose: update one existing memory's type and/or content.
+Purpose: update one existing memory's editable fields.
 
 Parameters:
 
@@ -452,6 +458,10 @@ Parameters:
 | `id` | Yes | none | Memory ID. |
 | `type` | No | unchanged | Replacement memory bucket. |
 | `content` | No | unchanged | Replacement memory text. |
+| `metadata` | No | unchanged | Replacement JSON object metadata. Pass as a JSON string. |
+| `source` | No | unchanged | Replacement source label. |
+| `confidence` | No | unchanged | Replacement confidence score from `0.0` to `1.0`. |
+| `sensitivity` | No | unchanged | Replacement sensitivity label. |
 
 Side effects:
 
@@ -534,7 +544,7 @@ Example result:
 }
 ```
 
-#### `list_memories(space=None, type=None, workspace_uid=None, limit=None)`
+#### `list_memories(space=None, type=None, status=None, workspace_uid=None, include_archived=False, limit=None)`
 
 Purpose: list memories for inspection with optional filters.
 
@@ -544,7 +554,9 @@ Parameters:
 |---|---:|---|---|
 | `space` | No | all spaces | Optional `user` or `workspace` filter. |
 | `type` | No | all types | Optional memory type filter. |
+| `status` | No | all statuses | Optional `active` or `archived` filter. |
 | `workspace_uid` | No | all workspaces | Optional workspace filter. |
+| `include_archived` | No | `false` | Include archived memories in results. |
 | `limit` | No | no explicit limit | Maximum number of memories to return. |
 
 Side effects: none.
@@ -617,7 +629,63 @@ Search tools return a list of:
 
 ### Embedding operations
 
-MCP does not currently expose standalone embedding status or embedding job tools.
+#### `embedding_status()`
+
+Purpose: get the active local FastEmbed profile and startup job status.
+
+Parameters: none.
+
+Side effects: none.
+
+Returns: JSON object with provider status, model status, embedding profile (dimensions, chunk and token settings), and the startup re-embedding job ID and status path when one exists.
+
+Example result:
+
+```json
+{
+  "provider_status": "configured",
+  "model_status": "managed_by_fastembed_cache",
+  "embedding_profile": {
+    "provider": "builtin-fastembed",
+    "model": "jinaai/jina-embeddings-v2-small-en",
+    "dimensions": 512,
+    "chunk_tokens": 6144,
+    "chunk_overlap_tokens": 512,
+    "max_tokens": 8192
+  },
+  "startup_reembedding_job_id": null,
+  "embedding_jobs_status_path": "/v1/embedding/jobs"
+}
+```
+
+#### `embedding_jobs(state=None, limit=None)`
+
+Purpose: list embedding jobs, optionally filtered by state.
+
+Parameters:
+
+| Parameter | Required | Default | What it does |
+|---|---:|---|---|
+| `state` | No | all states | Optional job state filter (`pending`, `running`, `completed`, `failed`). |
+| `limit` | No | no explicit limit | Maximum number of jobs to return. |
+
+Side effects: none.
+
+Returns: JSON list of embedding job objects.
+
+#### `get_embedding_job(job_id)`
+
+Purpose: get a single embedding job by ID.
+
+Parameters:
+
+| Parameter | Required | Default | What it does |
+|---|---:|---|---|
+| `job_id` | Yes | none | Embedding job ID. |
+
+Side effects: none.
+
+Returns: JSON embedding job object, or an error if the job ID is not found.
 
 Memory tools still use embeddings through Core:
 
@@ -625,13 +693,6 @@ Memory tools still use embeddings through Core:
 - `update_memory` regenerates the embedding when content changes.
 - `search_user_memory` and `search_workspace_memory` use semantic search.
 - Core handles provider readiness, model availability, stale-profile checks, and re-embedding errors.
-
-For embedding status, recent jobs, or one job by ID, use the API endpoints documented in [API Reference](API-Reference) or the matching CLI commands:
-
-```bash
-recollectium embedding-status
-recollectium embedding-jobs --limit 10
-```
 
 ### Workspace operations
 
@@ -890,7 +951,9 @@ Common causes include:
 - embedding provider readiness failures;
 - embedding model cache or load failures;
 - embedding generation failures;
-- re-embedding jobs already in progress or failed.
+- re-embedding jobs already in progress or failed;
+- invalid metadata JSON;
+- metadata passed as a non-object type.
 
 Common failure examples:
 
@@ -929,6 +992,5 @@ See [Security policy](https://github.com/AlfonsoDehesa/Recollectium/blob/main/SE
 - MCP tools return JSON strings.
 - Tool names are part of the current MCP surface and should stay stable across v1-compatible changes.
 - Only documented tool parameters are supported.
-- `update_memory` currently exposes `type` and `content` updates through MCP. The HTTP API supports additional metadata-oriented fields.
 - MCP tool errors currently use the simple `{"error":"message"}` shape rather than the HTTP API's structured error envelope.
 - This document is tied to the current implementation and should be updated with MCP server changes.
