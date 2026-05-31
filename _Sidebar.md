@@ -1,6 +1,6 @@
 ## Recollectium
 
-- [Home](Home)
+[Home](Home)
 
 <details>
 <summary><a href="Quick-Start">Quick Start</a></summary>
@@ -194,4 +194,4 @@
 
 </details>
 
-- [About the Author](About-the-Author)
+[About the Author](About-the-Author)
