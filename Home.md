@@ -29,8 +29,8 @@ Recollectium is not just a helper database for one agent. It is a portable memor
 
 Some documents are contracts for implementers and should be treated as canonical:
 
-- [Local service API](../local-service-api)
-- [OpenAPI JSON](../local-service-openapi.json)
-- [OpenCode adapter contract](../opencode-adapter-contract)
-- [Security policy](../../SECURITY)
-- [Contributing guide](../../CONTRIBUTING)
+- [Local service API](https://github.com/AlfonsoDehesa/Recollectium/blob/main/docs/local-service-api.md)
+- [OpenAPI JSON](https://github.com/AlfonsoDehesa/Recollectium/blob/main/docs/local-service-openapi.json)
+- [OpenCode adapter contract](https://github.com/AlfonsoDehesa/Recollectium/blob/main/docs/opencode-adapter-contract.md)
+- [Security policy](https://github.com/AlfonsoDehesa/Recollectium/blob/main/SECURITY.md)
+- [Contributing guide](https://github.com/AlfonsoDehesa/Recollectium/blob/main/CONTRIBUTING.md)
