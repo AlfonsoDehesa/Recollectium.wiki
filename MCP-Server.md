@@ -130,7 +130,7 @@ Not-running response shape:
     "pid_file": "/run/user/1000/recollectium/service.pid",
     "discovery_file": "/run/user/1000/recollectium/service-discovery.json"
   },
-  "next_step": "Run `recollectium service start mcp` to start the local MCP service."
+  "next_step": "Run `recollectium service start api` to start the local API service."
 }
 ```
 
@@ -643,6 +643,7 @@ Returns:
 
 - `provider_status`: current provider state (`configured`, `misconfigured`, `disabled`)
 - `model_status`: managed by FastEmbed cache or explicit model path
+- `runtime`: embedding runtime details (name, threads, parallelism)
 - `embedding_profile`: dimensions, chunk size, overlap, max tokens
 - `startup_reembedding_job_id`: startup re-embedding job ID, or `null`
 - `startup_reembedding_status_path`: API path to job status, or `null` when no startup job ran
@@ -655,16 +656,26 @@ Example result:
 {
   "provider_status": "configured",
   "model_status": "managed_by_fastembed_cache",
+  "runtime": {
+    "name": "fastembed",
+    "threads": 4,
+    "parallel": null
+  },
   "embedding_profile": {
     "provider": "builtin-fastembed",
     "model": "jinaai/jina-embeddings-v2-small-en",
     "dimensions": 512,
+    "version": "0.2.0",
+    "profile": "default",
+    "max_tokens": 8192,
     "chunk_tokens": 6144,
     "chunk_overlap_tokens": 512,
-    "max_tokens": 8192
+    "query_prompt_policy": "omit_for_embedding_api"
   },
   "startup_reembedding_job_id": null,
-  "embedding_jobs_status_path": "/v1/embedding/jobs"
+  "startup_reembedding_status_path": null,
+  "embedding_jobs_status_path": "/v1/embedding/jobs",
+  "recent_embedding_jobs": []
 }
 ```
 
@@ -676,7 +687,7 @@ Parameters:
 
 | Parameter | Required | Default | What it does |
 |---|---:|---|---|
-| `state` | No | all states | Optional job state filter (`pending`, `running`, `completed`, `failed`). |
+| `state` | No | all states | Optional job state filter (`pending`, `in_progress`, `completed`, `failed`). |
 | `limit` | No | no explicit limit | Maximum number of jobs to return. |
 
 Side effects: none.
@@ -699,8 +710,11 @@ Example result:
       "provider": "builtin-fastembed",
       "model": "jinaai/jina-embeddings-v2-small-en",
       "dimensions": 512,
+      "version": "0.2.0",
+      "profile": "default",
       "chunk_tokens": 6144,
       "chunk_overlap_tokens": 512,
+      "query_prompt_policy": "omit_for_embedding_api",
       "max_tokens": 8192
     },
     "error_message": null,
@@ -730,7 +744,7 @@ Example result:
 ```json
 {
   "id": "job_abc123def456",
-  "state": "running",
+  "state": "in_progress",
   "total_count": 42,
   "processed_count": 18,
   "succeeded_count": 18,
@@ -741,8 +755,11 @@ Example result:
     "provider": "builtin-fastembed",
     "model": "jinaai/jina-embeddings-v2-small-en",
     "dimensions": 512,
+    "version": "0.2.0",
+    "profile": "default",
     "chunk_tokens": 6144,
     "chunk_overlap_tokens": 512,
+    "query_prompt_policy": "omit_for_embedding_api",
     "max_tokens": 8192
   },
   "error_message": null,
