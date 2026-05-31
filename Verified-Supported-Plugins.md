@@ -2,7 +2,7 @@
 
 ## Current status
 
-Recollectium Core is in final v1.0 release preparation. Core is implemented. OpenCode plugin implementation is planned after v1.
+Recollectium Core is at v1.0.0. Core is supported through the CLI, Python API, local HTTP API, MCP stdio, and managed MCP service. OpenCode plugin implementation is a post-v1.0.0 adapter target.
 
 ## Verified today
 
@@ -13,7 +13,7 @@ Recollectium Core is in final v1.0 release preparation. Core is implemented. Ope
 | Local HTTP API | Supported | For adapters and local tools. |
 | MCP stdio | Supported | For MCP clients that spawn Recollectium. |
 | Managed MCP service | Supported | Local HTTP/SSE service, localhost-first. |
-| OpenCode plugin | Planned | Contract is documented, implementation planned after v1. |
+| OpenCode plugin | Planned | Contract is documented, implementation planned after v1.0.0. |
 
 ## Compatibility rule
 
