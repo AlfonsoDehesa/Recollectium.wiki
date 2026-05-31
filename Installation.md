@@ -1,6 +1,6 @@
 # Installation
 
-Recollectium is designed to be a one-command, hassle-free install. The bootstrap installer installs `uv` if needed, installs Recollectium as an isolated tool, initializes the local runtime, and makes the `recollectium` command available on your PATH when possible.
+Recollectium is designed to be a one-command, hassle-free install. The bootstrap installer installs `uv` if needed, installs Recollectium as an isolated tool, and makes the `recollectium` command available on your PATH when possible. On Linux and macOS it also attempts `recollectium init` as a best-effort step. On Windows, run `recollectium init` after installation.
 
 Every release is tested through install-smoke checks across Linux, macOS, Windows, x86_64, and ARM64. The recommended install path is the same path CI verifies for users.
 
@@ -24,11 +24,17 @@ The bootstrap installer:
 
 - Installs uv if needed.
 - Installs Recollectium in an isolated tool environment.
-- Runs `recollectium init`.
-- Creates config, data, cache, logs, and runtime directories.
-- Creates and migrates the SQLite database.
-- Downloads the built-in FastEmbed model cache.
+- Attempts `recollectium init` on Linux and macOS, but continues if init fails.
+- Does not run `recollectium init` on Windows.
 - Installs shell completion in a managed block when safe.
+
+After installing, run init once if it did not already complete, especially on Windows:
+
+```bash
+recollectium init
+```
+
+Init creates config, data, cache, logs, and runtime directories, creates or migrates the SQLite database, and downloads the built-in FastEmbed model cache.
 
 After bootstrap install, normal commands are direct Recollectium commands:
 

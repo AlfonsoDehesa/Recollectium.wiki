@@ -16,7 +16,7 @@ Windows PowerShell:
 powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/AlfonsoDehesa/recollectium/main/install.ps1 | iex"
 ```
 
-The bootstrap installer installs uv if needed, installs Recollectium as an isolated tool, runs initialization, and installs shell completion where safe.
+The bootstrap installer installs uv if needed, installs Recollectium as an isolated tool, and installs shell completion where safe. On Linux and macOS it attempts initialization as a best-effort step. On Windows, run initialization after install.
 
 ## 2. Verify
 
@@ -25,7 +25,7 @@ recollectium --version
 recollectium --help
 ```
 
-If you installed with `pip`, `pipx`, or `uv tool`, run initialization once:
+If you installed on Windows, or with `pip`, `pipx`, or `uv tool`, run initialization once. It is also safe to run this after Linux or macOS bootstrap install if you are not sure init completed:
 
 ```bash
 recollectium init

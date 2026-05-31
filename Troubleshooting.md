@@ -28,7 +28,7 @@ recollectium --help
 
 After a bootstrap install, you should run `recollectium` directly. You should not need to prefix normal commands with `uv`.
 
-If `uv` itself is also not found after bootstrap install, the same PATH issue is likely hiding both `uv` and `recollectium`, because bootstrap installs `uv` into the same user bin directory it tries to place on PATH.
+If `uv` itself is also not found after bootstrap install, check its platform-specific install location. On Linux and macOS, uv is commonly under `$HOME/.local/bin`. On Windows bootstrap installs uv at `%LOCALAPPDATA%\uv\uv.exe`, while the Recollectium tool executable is under `%USERPROFILE%\.local\bin`. Add the missing directory to PATH, then open a new shell.
 
 If installed from a source checkout rather than through bootstrap, use the development form from the repository root:
 
