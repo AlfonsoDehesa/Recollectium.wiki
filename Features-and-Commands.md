@@ -44,7 +44,7 @@ This page gives a practical map of what Recollectium can do across CLI, API, and
 | Embedding jobs | `embedding-jobs` | `--job-id`, `--state`, `--limit` | Lists or fetches embedding jobs used for readiness and re-embedding. |
 | Shell completion | `completion` | `SHELL`, `--source`, `--install`, `--yes` | Prints or installs shell completion for bash, zsh, fish, or PowerShell. |
 | Upgrade | `upgrade` | `--check`, `--dry-run`, `--force`, `--install-method`, `--repo`, `--allow-main`, `--timeout` | Checks and applies package upgrades through the detected install method. |
-| Uninstall | `uninstall` | `--purge`, `--yes-delete-all-recollectium-data`, `--dry-run` | Prints safe uninstall instructions. With `--purge`, deletes Recollectium-owned local data after confirmation. |
+| Uninstall | `uninstall` | `--purge`, `--yes-delete-all-recollectium-data`, `--dry-run` | Preserves memories and local data by default, removes Recollectium-managed completion blocks, and prints safe uninstall instructions. With `--purge`, deletes Recollectium-owned local data after confirmation. |
 
 ## Global flags
 

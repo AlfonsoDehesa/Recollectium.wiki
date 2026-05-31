@@ -102,7 +102,7 @@ If a managed API or MCP service is running, Recollectium stops it, upgrades the 
 
 ## Uninstall
 
-Safe uninstall preserves memories and local data:
+Safe uninstall preserves memories and local data by default. It may edit shell profile or startup files only to remove Recollectium-managed completion blocks. It does not delete arbitrary shell configuration.
 
 ```bash
 recollectium uninstall

@@ -410,7 +410,7 @@ Checks for a newer release and upgrades using the detected install method.
 recollectium uninstall [--purge] [--yes-delete-all-recollectium-data] [--dry-run]
 ```
 
-Prints safe uninstall instructions and stops managed services. By default, it preserves memories and local data.
+Prints safe uninstall instructions and stops managed services. By default, it preserves memories and local data. It may edit shell profile or startup files only to remove Recollectium-managed completion blocks, not arbitrary shell configuration.
 
 | Option | Required | What it does |
 |---|---:|---|
