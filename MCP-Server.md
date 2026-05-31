@@ -715,7 +715,7 @@ Example result:
       "max_tokens": 8192,
       "chunk_tokens": 6144,
       "chunk_overlap_tokens": 512,
-      "query_prompt_policy": "raw",
+      "query_prompt_policy": "raw"
     },
     "error_message": null,
     "created_at": "2026-05-18T12:34:56+00:00",
@@ -760,7 +760,7 @@ Example result:
     "max_tokens": 8192,
     "chunk_tokens": 6144,
     "chunk_overlap_tokens": 512,
-    "query_prompt_policy": "raw",
+    "query_prompt_policy": "raw"
   },
   "error_message": null,
   "created_at": "2026-05-18T12:34:56+00:00",
