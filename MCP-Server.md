@@ -130,7 +130,7 @@ Not-running response shape:
     "pid_file": "/run/user/1000/recollectium/service.pid",
     "discovery_file": "/run/user/1000/recollectium/service-discovery.json"
   },
-  "next_step": "Run `recollectium service start api` to start the local API service."
+  "next_step": "Run `recollectium service start mcp` to start the local MCP service."
 }
 ```
 
@@ -362,7 +362,7 @@ Parameters:
 | `type` | Yes | none | Memory bucket. User and workspace spaces have different valid buckets. |
 | `content` | Yes | none | Text to store and embed. Must be non-empty. |
 | `workspace_uid` | Required for workspace, forbidden for user | `null` | Workspace UID for workspace memories. |
-| `metadata` | No | `{}` | JSON object metadata. Pass as a JSON string. |
+| `metadata` | No | `{}` | JSON object metadata. For MCP, supply as a JSON string rather than a nested object. |
 | `source` | No | `null` | Source label for where the memory came from. |
 | `confidence` | No | `null` | Confidence score from `0.0` to `1.0`. |
 | `sensitivity` | No | `null` | Sensitivity label for privacy-aware handling. |
@@ -460,7 +460,7 @@ Parameters:
 | `id` | Yes | none | Memory ID. |
 | `type` | No | unchanged | Replacement memory bucket. |
 | `content` | No | unchanged | Replacement memory text. |
-| `metadata` | No | unchanged | Replacement JSON object metadata. Pass as a JSON string. |
+| `metadata` | No | unchanged | Replacement JSON object metadata. For MCP, supply as a JSON string rather than a nested object. |
 | `source` | No | unchanged | Replacement source label. |
 | `confidence` | No | unchanged | Replacement confidence score from `0.0` to `1.0`. |
 | `sensitivity` | No | unchanged | Replacement sensitivity label. |
@@ -639,7 +639,15 @@ Parameters: none.
 
 Side effects: none.
 
-Returns: JSON object with provider status, model status, embedding profile (dimensions, chunk and token settings), and the startup re-embedding job ID and status path when one exists.
+Returns:
+
+- `provider_status`: current provider state (`configured`, `misconfigured`, `disabled`)
+- `model_status`: managed by FastEmbed cache or explicit model path
+- `embedding_profile`: dimensions, chunk size, overlap, max tokens
+- `startup_reembedding_job_id`: startup re-embedding job ID, or `null`
+- `startup_reembedding_status_path`: API path to job status, or `null` when no startup job ran
+- `embedding_jobs_status_path`: path to list all embedding jobs
+- `recent_embedding_jobs`: last 5 embedding jobs
 
 Example result:
 
@@ -674,6 +682,35 @@ Parameters:
 Side effects: none.
 
 Returns: JSON list of embedding job objects.
+Example result:
+
+```json
+[
+  {
+    "id": "job_abc123def456",
+    "state": "completed",
+    "total_count": 42,
+    "processed_count": 42,
+    "succeeded_count": 42,
+    "failed_count": 0,
+    "provider": "builtin-fastembed",
+    "model": "jinaai/jina-embeddings-v2-small-en",
+    "embedding_profile": {
+      "provider": "builtin-fastembed",
+      "model": "jinaai/jina-embeddings-v2-small-en",
+      "dimensions": 512,
+      "chunk_tokens": 6144,
+      "chunk_overlap_tokens": 512,
+      "max_tokens": 8192
+    },
+    "error_message": null,
+    "created_at": "2026-05-18T12:34:56+00:00",
+    "updated_at": "2026-05-18T12:35:02+00:00",
+    "started_at": "2026-05-18T12:34:57+00:00",
+    "completed_at": "2026-05-18T12:35:02+00:00"
+  }
+]
+```
 
 #### `get_embedding_job(job_id)`
 
@@ -688,6 +725,33 @@ Parameters:
 Side effects: none.
 
 Returns: JSON embedding job object, or an error if the job ID is not found.
+Example result:
+
+```json
+{
+  "id": "job_abc123def456",
+  "state": "running",
+  "total_count": 42,
+  "processed_count": 18,
+  "succeeded_count": 18,
+  "failed_count": 0,
+  "provider": "builtin-fastembed",
+  "model": "jinaai/jina-embeddings-v2-small-en",
+  "embedding_profile": {
+    "provider": "builtin-fastembed",
+    "model": "jinaai/jina-embeddings-v2-small-en",
+    "dimensions": 512,
+    "chunk_tokens": 6144,
+    "chunk_overlap_tokens": 512,
+    "max_tokens": 8192
+  },
+  "error_message": null,
+  "created_at": "2026-05-18T12:34:56+00:00",
+  "updated_at": "2026-05-18T12:35:02+00:00",
+  "started_at": "2026-05-18T12:34:57+00:00",
+  "completed_at": null
+}
+```
 
 Memory tools still use embeddings through Core:
 
