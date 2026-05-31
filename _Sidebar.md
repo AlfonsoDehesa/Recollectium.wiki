@@ -3,7 +3,7 @@
 - [Home](Home)
 
 <details>
-<summary>[Quick Start](Quick-Start)</summary>
+<summary><a href="Quick-Start">Quick Start</a></summary>
 
 - [1. Install](Quick-Start#1-install)
 - [2. Verify](Quick-Start#2-verify)
@@ -18,7 +18,7 @@
 </details>
 
 <details>
-<summary>[Installation](Installation)</summary>
+<summary><a href="Installation">Installation</a></summary>
 
 - [Recommended bootstrap install](Installation#recommended-bootstrap-install)
 - [Package manager installs](Installation#package-manager-installs)
@@ -31,7 +31,7 @@
 </details>
 
 <details>
-<summary>[Concepts](Concepts)</summary>
+<summary><a href="Concepts">Concepts</a></summary>
 
 - [Core](Concepts#core)
 - [User memory](Concepts#user-memory)
@@ -44,7 +44,7 @@
 </details>
 
 <details>
-<summary>[Configuration](Configuration)</summary>
+<summary><a href="Configuration">Configuration</a></summary>
 
 - [Config location](Configuration#config-location)
 - [Defaults](Configuration#defaults)
@@ -56,7 +56,7 @@
 </details>
 
 <details>
-<summary>[Features and Commands](Features-and-Commands)</summary>
+<summary><a href="Features-and-Commands">Features and Commands</a></summary>
 
 - [Memory operations](Features-and-Commands#memory-operations)
 - [Workspace operations](Features-and-Commands#workspace-operations)
@@ -66,7 +66,7 @@
 </details>
 
 <details>
-<summary>[CLI Reference](CLI-Reference)</summary>
+<summary><a href="CLI-Reference">CLI Reference</a></summary>
 
 - [Global options](CLI-Reference#global-options)
 - [init](CLI-Reference#init)
@@ -89,7 +89,7 @@
 </details>
 
 <details>
-<summary>[Service Management](Service-Management)</summary>
+<summary><a href="Service-Management">Service Management</a></summary>
 
 - [Service types](Service-Management#service-types)
 - [Start](Service-Management#start)
@@ -104,7 +104,7 @@
 </details>
 
 <details>
-<summary>[Logs](Logs)</summary>
+<summary><a href="Logs">Logs</a></summary>
 
 - [Default location](Logs#default-location)
 - [Log config](Logs#log-config)
@@ -115,7 +115,7 @@
 </details>
 
 <details>
-<summary>[MCP Server](MCP-Server)</summary>
+<summary><a href="MCP-Server">MCP Server</a></summary>
 
 - [What MCP is for](MCP-Server#what-mcp-is-for)
 - [Run the MCP server](MCP-Server#run-the-mcp-server)
@@ -129,7 +129,7 @@
 </details>
 
 <details>
-<summary>[API Reference](API-Reference)</summary>
+<summary><a href="API-Reference">API Reference</a></summary>
 
 - [What API is for](API-Reference#what-api-is-for)
 - [Run the API server](API-Reference#run-the-api-server)
@@ -143,7 +143,7 @@
 </details>
 
 <details>
-<summary>[Adapter and Plugin Integration](Adapter-and-Plugin-Integration)</summary>
+<summary><a href="Adapter-and-Plugin-Integration">Adapter and Plugin Integration</a></summary>
 
 - [Adapter responsibilities](Adapter-and-Plugin-Integration#adapter-responsibilities)
 - [Local autodiscovery](Adapter-and-Plugin-Integration#local-autodiscovery)
@@ -156,7 +156,7 @@
 </details>
 
 <details>
-<summary>[Verified Supported Plugins](Verified-Supported-Plugins)</summary>
+<summary><a href="Verified-Supported-Plugins">Verified Supported Plugins</a></summary>
 
 - [Current status](Verified-Supported-Plugins#current-status)
 - [Verified today](Verified-Supported-Plugins#verified-today)
@@ -166,7 +166,7 @@
 </details>
 
 <details>
-<summary>[Troubleshooting](Troubleshooting)</summary>
+<summary><a href="Troubleshooting">Troubleshooting</a></summary>
 
 - [`recollectium` command not found](Troubleshooting#recollectium-command-not-found)
 - [First init is slow](Troubleshooting#first-init-is-slow)
@@ -181,7 +181,7 @@
 </details>
 
 <details>
-<summary>[FAQ](FAQ)</summary>
+<summary><a href="FAQ">FAQ</a></summary>
 
 - [Is Recollectium cloud-hosted?](FAQ#is-recollectium-cloud-hosted)
 - [Does Recollectium encrypt the database?](FAQ#does-recollectium-encrypt-the-database)
