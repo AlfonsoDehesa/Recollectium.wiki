@@ -202,17 +202,18 @@ Recollectium can switch normal operations to a pre-seeded development database f
 - Each topic has a balanced mix of 1-, 2-, and 3-sentence memories.
 - 3 workspaces.
 - 30 memories per workspace, for 90 workspace memories total.
+- Each workspace has 3 internal themes with 10 memories each for retrieval evaluation.
 - Each workspace has a balanced mix of 1-, 2-, and 3-sentence memories.
 
 The user topics are normal fictional preferences and notes for travel, transportation, videogames, books, cooking, fitness, music, pets, learning, and home style.
 
 The fictional workspaces are software-style demo projects:
 
-| Project | Workspace UID | Summary |
-|---|---|---|
-| CedarLedger | `proj-fic-cedarledger-01` | Bookkeeping app for independent workshops. |
-| Northstar Forms | `proj-fic-northstar-forms-01` | Offline-friendly form builder for structured field notes. |
-| HarborPilot | `proj-fic-harborpilot-01` | Scheduling and task board for repair crews. |
+| Project | Workspace UID | Summary | Themes |
+|---|---|---|---|
+| CedarLedger | `proj-fic-cedarledger-01` | Bookkeeping app for independent workshops. | permissions, exports, reconciliation |
+| Northstar Forms | `proj-fic-northstar-forms-01` | Offline-friendly form builder for structured field notes. | form builder, offline sync, review |
+| HarborPilot | `proj-fic-harborpilot-01` | Scheduling and task board for repair crews. | scheduling, equipment, handoff |
 
 Enable it with the dev switch:
 
