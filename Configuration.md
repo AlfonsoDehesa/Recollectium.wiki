@@ -202,15 +202,15 @@ Recollectium can switch normal operations to a pre-seeded development database f
 - 3 workspaces.
 - 30 memories per workspace, for 90 workspace memories total.
 
-The user topics are travel, transportation, videogames, books, cooking, fitness, music, pets, learning, and home style.
+The user topics are normal fictional preferences and notes for travel, transportation, videogames, books, cooking, fitness, music, pets, learning, and home style.
 
-The fictional workspaces are:
+The fictional workspaces are software-style demo projects:
 
-| Project | Workspace UID |
-|---|---|
-| Ember Garden | `fictional-ember-garden` |
-| Lunar Ledger | `fictional-lunar-ledger` |
-| River Bakery | `fictional-river-bakery` |
+| Project | Workspace UID | Summary |
+|---|---|---|
+| CedarLedger | `proj_fic_cedarledger_01` | Bookkeeping app for independent workshops. |
+| Northstar Forms | `proj_fic_northstar_forms_01` | Offline-friendly form builder for structured field notes. |
+| HarborPilot | `proj_fic_harborpilot_01` | Scheduling and task board for repair crews. |
 
 Enable it with the dev switch:
 
