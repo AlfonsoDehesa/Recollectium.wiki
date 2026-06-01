@@ -202,6 +202,16 @@ Recollectium can switch normal operations to a pre-seeded development database f
 - 3 workspaces.
 - 30 memories per workspace, for 90 workspace memories total.
 
+The user topics are travel, transportation, videogames, books, cooking, fitness, music, pets, learning, and home style.
+
+The fictional workspaces are:
+
+| Project | Workspace UID |
+|---|---|
+| Ember Garden | `fictional-ember-garden` |
+| Lunar Ledger | `fictional-lunar-ledger` |
+| River Bakery | `fictional-river-bakery` |
+
 Enable it with the dev switch:
 
 ```bash
