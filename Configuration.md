@@ -208,9 +208,9 @@ The fictional workspaces are software-style demo projects:
 
 | Project | Workspace UID | Summary |
 |---|---|---|
-| CedarLedger | `proj_fic_cedarledger_01` | Bookkeeping app for independent workshops. |
-| Northstar Forms | `proj_fic_northstar_forms_01` | Offline-friendly form builder for structured field notes. |
-| HarborPilot | `proj_fic_harborpilot_01` | Scheduling and task board for repair crews. |
+| CedarLedger | `proj-fic-cedarledger-01` | Bookkeeping app for independent workshops. |
+| Northstar Forms | `proj-fic-northstar-forms-01` | Offline-friendly form builder for structured field notes. |
+| HarborPilot | `proj-fic-harborpilot-01` | Scheduling and task board for repair crews. |
 
 Enable it with the dev switch:
 
