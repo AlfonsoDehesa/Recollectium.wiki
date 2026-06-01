@@ -199,8 +199,10 @@ Checks that the config is valid and that resolved data, cache, logs, runtime, an
 Recollectium can switch normal operations to a pre-seeded development database for repeatable embedding and memory-operation tests. The seeded database is separate from your regular `database.path` and contains:
 
 - 100 user memories across 10 topic buckets.
+- Each topic has a balanced mix of 1-, 2-, and 3-sentence memories.
 - 3 workspaces.
 - 30 memories per workspace, for 90 workspace memories total.
+- Each workspace has a balanced mix of 1-, 2-, and 3-sentence memories.
 
 The user topics are normal fictional preferences and notes for travel, transportation, videogames, books, cooking, fitness, music, pets, learning, and home style.
 
