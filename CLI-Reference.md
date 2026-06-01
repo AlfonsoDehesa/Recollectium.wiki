@@ -192,7 +192,7 @@ recollectium dev reset
 recollectium dev false
 ```
 
-`recollectium dev true` routes future Recollectium activity to the seeded development database. The fixture contains 100 user memories across 10 topic buckets and 90 workspace memories across 3 workspaces. Each workspace has three 10-memory themes for retrieval evaluation.
+`recollectium dev true` routes future Recollectium activity to the seeded development database. The fixture contains 100 user memories across 10 topic buckets and 90 workspace memories across 3 workspaces. Each workspace has three 10-memory themes for retrieval evaluation, stored in `dev_theme` metadata.
 
 `recollectium dev reset` recreates the configured seeded database from the canonical fixture. It targets `development.seeded_database_path` and does not touch the regular `database.path` database.
 
