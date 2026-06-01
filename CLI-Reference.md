@@ -389,16 +389,18 @@ Supported shells are `bash`, `zsh`, `fish`, and `powershell`. If `SHELL` is omit
 ### upgrade
 
 ```bash
-recollectium upgrade [--check] [--dry-run] [--force] [--install-method METHOD] [--repo OWNER/REPO] [--allow-main] [--timeout SECONDS]
+recollectium upgrade [--check] [--dry-run] [--force] [--version VERSION | --main] [--install-method METHOD] [--repo OWNER/REPO] [--allow-main] [--timeout SECONDS]
 ```
 
-Checks for a newer release and upgrades using the detected install method.
+Checks for a newer release and upgrades using the detected install method. Without `--version` or `--main`, follows the install metadata target. New installs track the latest release unless pinned to a version or `main`.
 
 | Option | Required | Default | What it does |
 |---|---:|---|---|
 | `--check` | No | `false` | Checks for an available upgrade and prints the plan without applying it. |
 | `--dry-run` | No | `false` | Prints the command that would run without applying it. |
 | `--force` | No | `false` | Builds and applies an upgrade plan even if versions appear current. |
+| `--version VERSION` | No | recorded target | Targets a release. Use `latest` to track latest releases, or a version/tag such as `1.0.2` or `v1.0.2` to pin that release. Mutually exclusive with `--main`. |
+| `--main` | No | recorded target | Tracks and installs from the `main` branch. Mutually exclusive with `--version`. |
 | `--install-method METHOD` | No | `auto` | Overrides detection. Values: `auto`, `bootstrap`, `pip`, `pipx`, `uv_tool`, `source`. |
 | `--repo OWNER/REPO` | No | Recollectium repo | Checks a different GitHub repo. Passing this also permits main fallback when no release exists. |
 | `--allow-main` | No | `false` | Permits main-branch fallback for bootstrap or source upgrades if no release exists. |

@@ -28,6 +28,28 @@ The bootstrap installer:
 - Does not run `recollectium init` on Windows.
 - Installs shell completion in a managed block when safe.
 
+### Install a specific target
+
+The default installer tracks the latest release. To pin a release:
+
+```bash
+curl -LsSf https://raw.githubusercontent.com/AlfonsoDehesa/recollectium/main/install.sh | RECOLLECTIUM_INSTALL_VERSION=1.0.2 sh
+```
+
+```powershell
+$env:RECOLLECTIUM_INSTALL_VERSION='1.0.2'; powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/AlfonsoDehesa/recollectium/main/install.ps1 | iex"
+```
+
+To track `main` instead:
+
+```bash
+curl -LsSf https://raw.githubusercontent.com/AlfonsoDehesa/recollectium/main/install.sh | RECOLLECTIUM_INSTALL_MAIN=1 sh
+```
+
+```powershell
+$env:RECOLLECTIUM_INSTALL_MAIN='1'; powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/AlfonsoDehesa/recollectium/main/install.ps1 | iex"
+```
+
 After installing, run init once if it did not already complete, especially on Windows:
 
 ```bash
@@ -73,11 +95,21 @@ recollectium init
 
 ## Upgrade
 
-Apply an available package upgrade:
+Upgrade according to the target this install is tracking:
 
 ```bash
 recollectium upgrade
 ```
+
+By default, installs track the latest release. You can switch targets during upgrade:
+
+```bash
+recollectium upgrade --version latest
+recollectium upgrade --version 1.0.2
+recollectium upgrade --main
+```
+
+Pinned versions stay pinned. A plain `recollectium upgrade` will not move a pinned install unless you pass `--force` or choose a different target.
 
 Non-mutating checks:
 
