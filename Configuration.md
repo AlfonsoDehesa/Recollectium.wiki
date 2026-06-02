@@ -237,6 +237,14 @@ Reset the development fixture back to its canonical seeded state:
 recollectium dev reset
 ```
 
+Run the seeded retrieval-quality evaluator:
+
+```bash
+recollectium dev eval
+```
+
+The eval reports Exact MRR, Semantic MRR, Thematic Precision@10, and Ranked-set NDCG@5 as separate metrics. It is a development regression check for the seeded fixture, not a benchmark leaderboard or a user-facing quality guarantee. It refuses to run if the seeded database path matches the selected regular database path, including global `--db` overrides.
+
 Return to your regular memory database with one config change:
 
 ```bash

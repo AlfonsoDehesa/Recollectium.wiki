@@ -189,12 +189,15 @@ Use global `--db DB_PATH` before the command to inspect a non-default database.
 ```bash
 recollectium dev true
 recollectium dev reset
+recollectium dev eval
 recollectium dev false
 ```
 
 `recollectium dev true` routes future Recollectium activity to the seeded development database. The fixture contains 100 user memories across 10 topic buckets and 90 workspace memories across 3 workspaces. Each workspace has three 10-memory themes for retrieval evaluation, stored in `dev_theme` metadata.
 
 `recollectium dev reset` recreates the configured seeded database from the canonical fixture. It targets `development.seeded_database_path` and does not touch the regular `database.path` database.
+
+`recollectium dev eval` runs a seeded retrieval-quality check against the development fixture. It reports four separate metrics: Exact MRR, Semantic MRR, Thematic Precision@10, and Ranked-set NDCG@5. Human-readable output shows phase progress and compact diagnostics. JSON output is available for automation. The eval refuses to run if the seeded database path matches the selected regular database path, including global `--db` overrides.
 
 `recollectium dev false` returns future activity to the regular user database without deleting either database.
 
