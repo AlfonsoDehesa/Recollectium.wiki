@@ -42,6 +42,8 @@ This page gives a practical map of what Recollectium can do across CLI, API, and
 | MCP stdio | `mcp-stdio` | global `--db`, `--config`, `--log-level` | Runs MCP over stdin/stdout for clients that spawn tools as child processes. |
 | Embedding status | `embedding-status` | none | Shows active model profile, runtime, readiness, and recent jobs. |
 | Embedding jobs | `embedding-jobs` | `--job-id`, `--state`, `--limit` | Lists or fetches embedding jobs used for readiness and re-embedding. |
+| Force embedding refresh | `embedding-refresh` | `--space`, `--workspace-uid`, `--include-archived` | Refreshes stale embeddings inline for the active profile. |
+| Clear embedding job records | `embedding-jobs-clear` | `--state`, `--yes` | Deletes embedding job audit records without deleting memories or embeddings. |
 | Shell completion | `completion` | `SHELL`, `--source`, `--install`, `--yes` | Prints or installs shell completion for bash, zsh, fish, or PowerShell. |
 | Upgrade | `upgrade` | `--check`, `--dry-run`, `--force`, `--install-method`, `--repo`, `--allow-main`, `--timeout` | Checks and applies package upgrades through the detected install method. |
 | Uninstall | `uninstall` | `--purge`, `--yes-delete-all-recollectium-data`, `--dry-run` | Preserves memories and local data by default, removes Recollectium-managed completion blocks, and prints safe uninstall instructions. With `--purge`, deletes Recollectium-owned local data after confirmation. |

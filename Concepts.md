@@ -71,12 +71,14 @@ First initialization downloads the model cache. Searches and memory writes use t
 
 ### Embedding migration and re-embedding
 
-Embedding profiles can change over time. When you switch embedding model or profile, Recollectium may need to re-embed existing memories. When Recollectium detects memories whose stored embeddings do not match the active embedding profile, it can schedule re-embedding work so old memories become searchable with the current profile.
+Embedding profiles can change over time. When you switch embedding model or profile, Recollectium may need to re-embed existing memories. When Recollectium detects memories whose stored embeddings do not match the active embedding profile, it runs inline refresh work so old memories become searchable with the current profile before the triggering command, API request, or MCP tool call returns.
 
 This is why embedding status and embedding jobs exist:
 
 - `embedding-status` shows the active provider, model, dimensions, profile metadata, runtime status, and recent jobs.
-- `embedding-jobs` lists background work that prepares or refreshes embeddings.
+- `embedding-jobs` lists job records for work that prepares or refreshes embeddings.
+- `embedding-refresh` forces stale embeddings to refresh inline.
+- `embedding-jobs-clear` deletes job audit records without deleting memories or embeddings.
 - A job can be `pending`, `in_progress`, `completed`, or `failed`.
 - If re-embedding is still running or failed, API calls may report structured embedding errors with a job ID and status path.
 
@@ -87,6 +89,8 @@ recollectium embedding-status
 recollectium embedding-jobs
 recollectium embedding-jobs --state failed
 recollectium embedding-jobs --job-id JOB_ID
+recollectium embedding-refresh
+recollectium embedding-jobs-clear --yes
 ```
 
 For normal users, this usually only matters during first install, after an upgrade, or when troubleshooting search quality. For adapter authors, these commands and the matching API endpoints are the compatibility and readiness checks for semantic memory.

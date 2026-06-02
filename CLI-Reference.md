@@ -352,6 +352,8 @@ Use global `--db`, `--config`, and `--log-level` before the command if needed.
 ```bash
 recollectium embedding-status
 recollectium embedding-jobs [--job-id JOB_ID] [--state STATE] [--limit LIMIT]
+recollectium embedding-refresh [--space SPACE] [--workspace-uid UID] [--include-archived]
+recollectium embedding-jobs-clear [--state STATE]... --yes
 ```
 
 ### embedding-status
@@ -368,7 +370,28 @@ Lists embedding jobs or fetches one job by ID.
 | `--state STATE` | No | Filters list mode by state, such as `pending`, `in_progress`, `completed`, or `failed`. |
 | `--limit LIMIT` | No | Limits list mode to a positive number of jobs. |
 
-Embedding jobs are used for model readiness and re-embedding memories when the active embedding profile changes or stale embeddings are detected.
+Embedding jobs are used for model readiness and re-embedding memories when the active embedding profile changes or stale embeddings are detected. Refresh jobs run inline, so the command that triggers refresh waits for completion or returns a failure with the job status path.
+
+### embedding-refresh
+
+Forces stale memories to be re-embedded for the active embedding profile. It processes the refresh inline and returns after the job completes or fails.
+
+| Option | Required | What it does |
+|---|---:|---|
+| `--space SPACE` | No | Limits refresh to `user` or `workspace` memories. |
+| `--workspace-uid UID` | No | Limits refresh to one workspace UID. Implies workspace scope. |
+| `--include-archived` | No | Includes archived memories in the refresh candidate set. |
+
+If no stale memories match, the command reports `refreshed: false`, `stale_count: 0`, and no job.
+
+### embedding-jobs-clear
+
+Deletes embedding job audit records without deleting memories or embeddings.
+
+| Option | Required | What it does |
+|---|---:|---|
+| `--state STATE` | No | Deletes matching job states. Repeat for multiple states. If omitted, deletes `completed`, `failed`, and `pending`. |
+| `--yes` | Yes | Confirms deletion of job records. Required so scripts do not clear job audit records accidentally. |
 
 ## lifecycle commands
 

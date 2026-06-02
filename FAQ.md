@@ -16,7 +16,7 @@ No. The v1 API and MCP services are unauthenticated and localhost-first. Do not 
 
 The default built-in local profile uses `BAAI/bge-base-en-v1.5` through FastEmbed. It has 768 dimensions, profile `builtin-fastembed-bge-base-en-v1-5-v1`, max tokens 512, chunk tokens 384, and overlap 64.
 
-The legacy supported alternative is `jinaai/jina-embeddings-v2-small-en`. It has 512 dimensions, profile `builtin-fastembed-jina-v2-small-en-v1`, max tokens 8192, chunk tokens 6144, and overlap 512. Switching embedding model or profile can require existing memories to be refreshed through the readiness and re-embedding job path.
+The legacy supported alternative is `jinaai/jina-embeddings-v2-small-en`. It has 512 dimensions, profile `builtin-fastembed-jina-v2-small-en-v1`, max tokens 8192, chunk tokens 6144, and overlap 512. Switching embedding model or profile can require existing memories to be refreshed. Recollectium refreshes stale embeddings inline when triggered, and you can force a refresh with `embedding-refresh` or clear job audit records with `embedding-jobs-clear --yes`.
 
 ## Should agents search by type first?
 

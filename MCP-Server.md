@@ -642,7 +642,7 @@ Supported built-in FastEmbed profiles:
 | `BAAI/bge-base-en-v1.5` | default | `builtin-fastembed-bge-base-en-v1-5-v1` | 768 | 512 | 384 | 64 |
 | `jinaai/jina-embeddings-v2-small-en` | legacy supported | `builtin-fastembed-jina-v2-small-en-v1` | 512 | 8192 | 6144 | 512 |
 
-Switching embedding model or profile can require existing memories to be refreshed through the readiness and re-embedding job path.
+Switching embedding model or profile can require existing memories to be refreshed through the readiness and re-embedding job path. Refresh jobs run inline in the command, API request, or MCP tool call that triggers them, so callers get a completed or failed job result before the operation returns.
 
 Parameters: none.
 
@@ -734,6 +734,36 @@ Example result:
   }
 ]
 ```
+
+#### `refresh_embeddings(space=None, workspace_uid=None, include_archived=False)`
+
+Purpose: force stale memories to be re-embedded for the active profile. The tool processes the refresh inline and returns after the job completes or fails.
+
+Parameters:
+
+| Parameter | Required | Default | What it does |
+|---|---:|---|---|
+| `space` | No | all spaces | Limits refresh to `user` or `workspace` memories. |
+| `workspace_uid` | No | all workspaces | Limits refresh to one workspace UID. Implies workspace scope. |
+| `include_archived` | No | `false` | Includes archived memories in the refresh candidate set. |
+
+Side effects: may create an embedding job and update memory embedding fields and chunks. It does not change memory content.
+
+Returns: JSON refresh result with `refreshed`, `stale_count`, `job`, and `status_path`. If no stale memories match, `refreshed` is `false`, `stale_count` is `0`, and `job` is `null`.
+
+#### `clear_embedding_jobs(states=None)`
+
+Purpose: delete embedding job audit records without deleting memories or embeddings.
+
+Parameters:
+
+| Parameter | Required | Default | What it does |
+|---|---:|---|---|
+| `states` | No | `completed`, `failed`, `pending` | Job states to delete. |
+
+Side effects: removes matching rows from embedding job history.
+
+Returns: JSON object with `deleted_count` and `states`.
 
 #### `get_embedding_job(job_id)`
 
