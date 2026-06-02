@@ -31,7 +31,7 @@ If you installed on Windows, or with `pip`, `pipx`, or `uv tool`, run initializa
 recollectium init
 ```
 
-The first initialization downloads the local FastEmbed model cache. Expect roughly 100 MB and 30 to 120 seconds depending on network and machine speed.
+The first initialization downloads the configured local FastEmbed model cache. Time and size depend on the selected model and network speed.
 
 ## 3. Add a user memory
 
