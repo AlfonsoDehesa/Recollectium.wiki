@@ -45,7 +45,7 @@ Options:
 
 Notes:
 
-- First run may download the FastEmbed model cache and can take longer than later runs.
+- First run may download the FastEmbed model cache and can take longer than later runs. If existing memories need the active embedding profile, init refreshes them inline.
 - Success prints initialized config, data, cache, logs, runtime, database, and embedding model paths.
 
 ## add
@@ -351,6 +351,7 @@ Use global `--db`, `--config`, and `--log-level` before the command if needed.
 
 ```bash
 recollectium embedding-status
+recollectium embedding-maintenance
 recollectium embedding-jobs [--job-id JOB_ID] [--state STATE] [--limit LIMIT]
 recollectium embedding-refresh [--space SPACE] [--workspace-uid UID] [--include-archived]
 recollectium embedding-jobs-clear [--state STATE]... --yes
@@ -359,6 +360,10 @@ recollectium embedding-jobs-clear [--state STATE]... --yes
 ### embedding-status
 
 Prints the active local embedding profile, runtime status, startup re-embedding job reference, and recent job metadata.
+
+### embedding-maintenance
+
+Prepares the configured embedding model and refreshes stale or missing embeddings inline. Installers and successful package upgrades run this automatically; users can also run it after changing embedding settings or when troubleshooting model/cache state.
 
 ### embedding-jobs
 

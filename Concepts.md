@@ -67,7 +67,7 @@ Recollectium uses local FastEmbed embeddings with `BAAI/bge-base-en-v1.5` by def
 
 Embeddings are what make semantic search work. When you add or update memory content, Recollectium turns that text into a local vector representation and stores it with the memory. Later, searches compare the query embedding to stored memory embeddings and return the closest matches by meaning.
 
-First initialization downloads the model cache. Searches and memory writes use the local model after that.
+First initialization downloads the model cache. Bootstrap installs and successful upgrades also run embedding maintenance, so stale or missing embeddings are refreshed inline when needed. Searches and memory writes use the local model after that.
 
 ### Embedding migration and re-embedding
 

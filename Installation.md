@@ -1,6 +1,6 @@
 # Installation
 
-Recollectium is designed to be a one-command, hassle-free install. The bootstrap installer installs `uv` if needed, installs Recollectium as an isolated tool, and makes the `recollectium` command available on your PATH when possible. On Linux and macOS it also attempts `recollectium init` as a best-effort step. On Windows, run `recollectium init` after installation.
+Recollectium is designed to be a one-command, hassle-free install. The bootstrap installer installs `uv` if needed, installs Recollectium as an isolated tool, prepares the configured embedding model, refreshes stale embeddings when needed, and makes the `recollectium` command available on your PATH when possible.
 
 Every release is tested through install-smoke checks across Linux, macOS, Windows, x86_64, and ARM64. The recommended install path is the same path CI verifies for users.
 
@@ -24,8 +24,7 @@ The bootstrap installer:
 
 - Installs uv if needed.
 - Installs Recollectium in an isolated tool environment.
-- Attempts `recollectium init` on Linux and macOS, but continues if init fails.
-- Does not run `recollectium init` on Windows.
+- Runs embedding maintenance, which creates or migrates the database, prepares the configured FastEmbed model, and refreshes stale embeddings when needed.
 - Installs shell completion in a managed block when safe.
 
 ### Install a specific target
@@ -50,13 +49,13 @@ curl -LsSf https://raw.githubusercontent.com/AlfonsoDehesa/recollectium/main/ins
 $env:RECOLLECTIUM_INSTALL_MAIN='1'; powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/AlfonsoDehesa/recollectium/main/install.ps1 | iex"
 ```
 
-After installing, run init once if it did not already complete, especially on Windows:
+After installing through a package manager, run init once if it did not already complete:
 
 ```bash
 recollectium init
 ```
 
-Init creates config, data, cache, logs, and runtime directories, creates or migrates the SQLite database, and downloads the built-in FastEmbed model cache.
+Init creates config, data, cache, logs, and runtime directories, creates or migrates the SQLite database, downloads or prepares the configured FastEmbed model cache, and refreshes stale or missing embeddings inline when existing memories need it.
 
 After bootstrap install, normal commands are direct Recollectium commands:
 
@@ -130,7 +129,7 @@ recollectium upgrade --install-method uv_tool
 recollectium upgrade --install-method source
 ```
 
-If a managed API or MCP service is running, Recollectium stops it, upgrades the package, then restarts the same service type when the upgrade succeeds.
+If a managed API or MCP service is running, Recollectium stops it, upgrades the package, runs embedding maintenance with the upgraded code, then restarts the same service type when the upgrade succeeds. `upgrade --check` and `upgrade --dry-run` do not download models, create state, or re-embed.
 
 ## Uninstall
 

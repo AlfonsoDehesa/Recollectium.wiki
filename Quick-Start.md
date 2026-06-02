@@ -16,7 +16,7 @@ Windows PowerShell:
 powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/AlfonsoDehesa/recollectium/main/install.ps1 | iex"
 ```
 
-The bootstrap installer installs uv if needed, installs Recollectium as an isolated tool, and installs shell completion where safe. On Linux and macOS it attempts initialization as a best-effort step. On Windows, run initialization after install.
+The bootstrap installer installs uv if needed, installs Recollectium as an isolated tool, prepares the configured embedding model, refreshes stale embeddings when needed, and installs shell completion where safe.
 
 ## 2. Verify
 
@@ -25,13 +25,13 @@ recollectium --version
 recollectium --help
 ```
 
-If you installed on Windows, or with `pip`, `pipx`, or `uv tool`, run initialization once. It is also safe to run this after Linux or macOS bootstrap install if you are not sure init completed:
+If you installed with `pip`, `pipx`, or `uv tool`, run initialization once. Bootstrap installs run embedding maintenance automatically, but it is safe to run init again if you want to verify setup:
 
 ```bash
 recollectium init
 ```
 
-The first initialization downloads the configured local FastEmbed model cache. Time and size depend on the selected model and network speed.
+The first initialization downloads or prepares the configured local FastEmbed model cache. It also refreshes stale embeddings when existing memories need it. Time and size depend on the selected model, memory count, and network speed.
 
 ## 3. Add a user memory
 
