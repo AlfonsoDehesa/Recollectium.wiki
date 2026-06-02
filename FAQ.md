@@ -14,9 +14,9 @@ No. The v1 API and MCP services are unauthenticated and localhost-first. Do not 
 
 ## Which embedding model does it use?
 
-The built-in local profile currently uses `jinaai/jina-embeddings-v2-small-en` through FastEmbed.
+The default built-in local profile uses `BAAI/bge-base-en-v1.5` through FastEmbed. It has 768 dimensions, profile `builtin-fastembed-bge-base-en-v1-5-v1`, max tokens 512, chunk tokens 384, and overlap 64.
 
-Other models are planned for future releases. The current v1 contract focuses on one reliable built-in local profile so installation, search, and re-embedding behavior are predictable.
+The legacy supported alternative is `jinaai/jina-embeddings-v2-small-en`. It has 512 dimensions, profile `builtin-fastembed-jina-v2-small-en-v1`, max tokens 8192, chunk tokens 6144, and overlap 512. Switching embedding model or profile can require existing memories to be refreshed through the readiness and re-embedding job path.
 
 ## Should agents search by type first?
 
