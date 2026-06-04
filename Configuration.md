@@ -251,6 +251,21 @@ recollectium dev eval
 
 The eval reports Exact MRR, Semantic MRR, Thematic Precision@10, and Ranked-set NDCG@5 as separate metrics. It is a development regression check for the seeded fixture, not a benchmark leaderboard or a user-facing quality guarantee. It refuses to run if the seeded database path matches the selected regular database path, including global `--db` overrides.
 
+Run the seeded threshold optimizer:
+
+```bash
+recollectium dev optimize-threshold --format png --output threshold-sweep.png
+```
+
+The optimizer uses checked-in thematic query-memory labels to sweep `retrieval.match_threshold` values. It writes a PNG graph by default, or CSV with `--format csv`, and marks a recommended threshold. The recommendation maximizes weighted F-beta: `--beta 1.0` balances precision and recall, lower beta values favor precision, and higher beta values favor recall. Human-readable output includes a progress bar with ETA during threshold scoring, plus the recommendation, weighted precision, weighted recall, F-beta score, confuser exposure, unrelated exposure, and average returned count. It is advisory by default; pass `--write-config` to persist the recommended threshold into `retrieval.match_threshold`.
+
+```bash
+recollectium dev optimize-threshold --beta 0.5 --format csv --output precision-sweep.csv
+recollectium dev optimize-threshold --beta 2.0 --write-config
+```
+
+The optimizer refuses to run if the seeded database path matches the selected regular database path, including global `--db` overrides.
+
 Return to your regular memory database with one config change:
 
 ```bash

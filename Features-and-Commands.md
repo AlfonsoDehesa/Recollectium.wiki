@@ -32,7 +32,7 @@ This page gives a practical map of what Recollectium can do across CLI, API, and
 | Initialize | `init` | `--db` | Creates config, directories, database, migrations, model cache, and refreshes stale embeddings. |
 | Config inspect/edit | `config` | `--path`, `--defaults`, `--validate`, `get`, `set`, `unset`, `init --force`, `doctor`, `edit`, `reset` | Reads, validates, creates, edits, or resets configuration. |
 | Database status | `db-status` | global `--db` | Shows current and pending schema migrations. |
-| Seeded dev database | `dev` | `true`, `false`, `reset` | Switches between the normal database and the seeded development database, or resets the seeded fixture without touching the regular database. |
+| Seeded dev database | `dev` | `true`, `false`, `reset`, `eval`, `optimize-threshold` | Switches between the normal database and the seeded development database, resets the seeded fixture, runs seeded retrieval evaluation, or writes CSV/PNG threshold optimization reports without touching the regular database. |
 | Start service | `service start api`, `service start mcp` | service type: `api` or `mcp` | Starts a managed background service and writes discovery metadata. |
 | Stop service | `service stop` | none | Stops the running managed service. |
 | Service status | `service status` | none | Shows whether a managed service is running. |

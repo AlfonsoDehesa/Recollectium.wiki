@@ -194,6 +194,7 @@ Use global `--db DB_PATH` before the command to inspect a non-default database.
 recollectium dev true
 recollectium dev reset
 recollectium dev eval
+recollectium dev optimize-threshold [--start N] [--end N] [--step N] [--beta N] [--format png|csv] [--output PATH] [--write-config]
 recollectium dev false
 ```
 
@@ -202,6 +203,16 @@ recollectium dev false
 `recollectium dev reset` recreates the configured seeded database from the canonical fixture. It targets `development.seeded_database_path` and does not touch the regular `database.path` database.
 
 `recollectium dev eval` runs a seeded retrieval-quality check against the development fixture. It reports four separate metrics: Exact MRR, Semantic MRR, Thematic Precision@10, and Ranked-set NDCG@5. Human-readable output shows phase progress and compact diagnostics. JSON output is available for automation. The eval refuses to run if the seeded database path matches the selected regular database path, including global `--db` overrides.
+
+`recollectium dev optimize-threshold` runs the seeded thematic label threshold optimizer. It loads the seeded development database, sweeps thresholds from `--start` to `--end` by `--step`, and recommends a `retrieval.match_threshold` by maximizing weighted F-beta over the labeled candidate pools. `--beta 1.0` balances precision and recall, lower beta values favor precision, and higher beta values favor recall. In human-readable mode it shows a progress bar with ETA during threshold scoring and clear phase updates before and after the sweep. The command writes a PNG graph by default, or CSV with `--format csv`; CSV to stdout keeps progress and summary text on stderr so pipes stay clean. The summary includes the recommendation, weighted precision, weighted recall, F-beta score, confuser exposure, unrelated exposure, and average returned count. It is advisory unless `--write-config` is passed.
+
+Examples:
+
+```bash
+recollectium dev optimize-threshold --format png --output threshold-sweep.png
+recollectium dev optimize-threshold --beta 0.5 --format csv --output precision-sweep.csv
+recollectium dev optimize-threshold --beta 2.0 --write-config
+```
 
 `recollectium dev false` returns future activity to the regular user database without deleting either database.
 
