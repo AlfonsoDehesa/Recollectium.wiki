@@ -240,7 +240,7 @@ When a client or adapter also uses the HTTP validation path, call the discovered
 
 ### Memory operations
 
-#### `search_user_memory(query, type=None, limit=10, include_archived=False)`
+#### `search_user_memory(query, type=None, limit=20, protected_minimum=3, match_threshold="model_recommended_default", include_archived=False)`
 
 Purpose: semantic search in user-space memories only.
 
@@ -250,7 +250,9 @@ Parameters:
 |---|---:|---|---|
 | `query` | Yes | none | Natural language search text. Must be non-empty. |
 | `type` | No | all user types | Optional user memory bucket filter. Usually omit this first. |
-| `limit` | No | `10` | Maximum number of ranked results. |
+| `limit` | No | `20` | Maximum number of ranked results. |
+| `protected_minimum` | No | `3` | Keeps this many top-ranked results before threshold filtering applies. |
+| `match_threshold` | No | `model_recommended_default` | Threshold for results after the protected minimum. Use `model_recommended_default`, `null`, or a number between `0.0` and `1.0`. |
 | `include_archived` | No | `false` | Include archived memories in results. |
 
 Side effects: none.
@@ -294,7 +296,7 @@ Example result:
 ]
 ```
 
-#### `search_workspace_memory(query, workspace_uid, type=None, limit=10, include_archived=False)`
+#### `search_workspace_memory(query, workspace_uid, type=None, limit=20, protected_minimum=3, match_threshold="model_recommended_default", include_archived=False)`
 
 Purpose: semantic search in one workspace UID only.
 
@@ -305,7 +307,9 @@ Parameters:
 | `query` | Yes | none | Natural language search text. Must be non-empty. |
 | `workspace_uid` | Yes | none | Workspace UID to search. Aliases resolve through Core. |
 | `type` | No | all workspace types | Optional workspace memory bucket filter. |
-| `limit` | No | `10` | Maximum number of ranked results. |
+| `limit` | No | `20` | Maximum number of ranked results. |
+| `protected_minimum` | No | `3` | Keeps this many top-ranked results before threshold filtering applies. |
+| `match_threshold` | No | `model_recommended_default` | Threshold for results after the protected minimum. Use `model_recommended_default`, `null`, or a number between `0.0` and `1.0`. |
 | `include_archived` | No | `false` | Include archived memories in results. |
 
 Side effects: none.

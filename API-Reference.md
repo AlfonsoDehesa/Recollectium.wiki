@@ -266,7 +266,9 @@ Response example:
   - `query` (string, non-empty)
 - Optional inputs:
   - `type` (string bucket filter; optional)
-  - `limit` (positive integer, default `10`)
+  - `limit` (positive integer, default `20`)
+  - `protected_minimum` (integer >= 0, default `3`)
+  - `match_threshold` (`"model_recommended_default"`, `null`, or a number from `0.0` to `1.0`; default `"model_recommended_default"`)
   - `include_archived` (boolean, default `false`)
 - Side effects: none.
 - Successful response: HTTP `200` with `data` list of search results (`memory`, `score`, `rank`).
@@ -316,7 +318,9 @@ Example response:
   - `workspace_uid` (string, non-empty)
 - Optional inputs:
   - `type` (string bucket filter; optional)
-  - `limit` (positive integer, default `10`)
+  - `limit` (positive integer, default `20`)
+  - `protected_minimum` (integer >= 0, default `3`)
+  - `match_threshold` (`"model_recommended_default"`, `null`, or a number from `0.0` to `1.0`; default `"model_recommended_default"`)
   - `include_archived` (boolean, default `false`)
 - Side effects: none.
 - Successful response: HTTP `200` with `data` list of search results (`memory`, `score`, `rank`).

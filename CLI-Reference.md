@@ -73,7 +73,7 @@ Options:
 ## search-user
 
 ```bash
-recollectium search-user [--type TYPE] [--limit LIMIT] [--include-archived] "query"
+recollectium search-user [--type TYPE] [--limit LIMIT] [--protected-minimum N] [--match-threshold VALUE] [--include-archived] "query"
 ```
 
 Searches user-space memories by semantic similarity. This is the right command when the question is about the person using the agent: preferences, communication style, personal facts, durable goals, and cross-project context.
@@ -84,13 +84,15 @@ Arguments and options:
 |---|---:|---|---|
 | `query` | Yes | none | Natural language search text. Exact wording is not required because search is semantic. |
 | `--type TYPE` | No | all user types | Narrows results to one user memory bucket. Usually skip this first and add it only if results are too broad. |
-| `--limit LIMIT` | No | `10` | Maximum number of ranked results. Must be positive. |
+| `--limit LIMIT` | No | `20` | Maximum number of ranked results. Must be positive. |
+| `--protected-minimum N` | No | `3` | Keeps this many top-ranked results before threshold filtering applies. Must be an integer >= 0. |
+| `--match-threshold VALUE` | No | `model_recommended_default` | Threshold for results after the protected minimum. Use `model_recommended_default`, `null`, or a number between `0.0` and `1.0`. |
 | `--include-archived` | No | `false` | Includes archived memories in the search candidate set. |
 
 ## search-workspace
 
 ```bash
-recollectium search-workspace --workspace-uid UID [--type TYPE] [--limit LIMIT] [--include-archived] "query"
+recollectium search-workspace --workspace-uid UID [--type TYPE] [--limit LIMIT] [--protected-minimum N] [--match-threshold VALUE] [--include-archived] "query"
 ```
 
 Searches memories for one workspace. This is the right command when the question is about a repo, project, implementation detail, task, decision, bug, or configuration.
@@ -102,7 +104,9 @@ Arguments and options:
 | `query` | Yes | none | Natural language search text. |
 | `--workspace-uid UID` | Yes | none | Workspace to search. Aliases resolve to the canonical UID. |
 | `--type TYPE` | No | all workspace types | Narrows results to one workspace bucket, such as `decision` or `configuration`. |
-| `--limit LIMIT` | No | `10` | Maximum number of ranked results. Must be positive. |
+| `--limit LIMIT` | No | `20` | Maximum number of ranked results. Must be positive. |
+| `--protected-minimum N` | No | `3` | Keeps this many top-ranked results before threshold filtering applies. Must be an integer >= 0. |
+| `--match-threshold VALUE` | No | `model_recommended_default` | Threshold for results after the protected minimum. Use `model_recommended_default`, `null`, or a number between `0.0` and `1.0`. |
 | `--include-archived` | No | `false` | Includes archived workspace memories. |
 
 ## list

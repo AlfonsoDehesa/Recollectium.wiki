@@ -71,6 +71,10 @@ The effective config is the built-in defaults merged with any values in your con
   },
   "workspace": {
     "uid_normalization": "normalize"
+  },
+  "retrieval": {
+    "protected_minimum": 3,
+    "match_threshold": "model_recommended_default"
   }
 }
 ```
@@ -97,6 +101,8 @@ The effective config is the built-in defaults merged with any values in your con
 | `development.use_seeded_database` | boolean | `false` | `true`, `false` | Uses a separate seeded development database instead of `database.path` for normal Recollectium operations. Enable this for embedding/search/operation testing without touching your regular memory database. |
 | `development.seeded_database_path` | string path | `dev-seeded-memory.db` | relative or absolute path | SQLite path for the seeded development database. Relative paths resolve under the data directory. `recollectium dev reset` replaces this database with the canonical fixture. |
 | `workspace.uid_normalization` | string | `normalize` | `normalize`, `exact` | Controls workspace UID cleanup. `normalize` lowercases and slugifies workspace candidates. `exact` keeps caller-provided UIDs as-is after validation. |
+| `retrieval.protected_minimum` | integer | `3` | integer >= 0 | Keeps this many top-ranked search results before threshold filtering applies. |
+| `retrieval.match_threshold` | string, null, or number | `model_recommended_default` | `model_recommended_default`, `null`, or `0.0` to `1.0` | Match threshold for search results after the protected minimum. `model_recommended_default` uses the recommendation shipped with the active built-in embedding model, `null` disables threshold filtering, and numeric values use that exact cutoff. |
 
 ## XDG paths
 
