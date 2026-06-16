@@ -47,7 +47,7 @@ This page gives a practical map of what Recollectium can do across CLI, API, and
 | Clear embedding job records | `embedding-jobs-clear` | `--state`, `--yes` | Deletes embedding job audit records without deleting memories or embeddings. |
 | Shell completion | `completion` | `SHELL`, `--source`, `--install`, `--yes` | Prints or installs shell completion for bash, zsh, fish, or PowerShell. |
 | Upgrade | `upgrade` | `--check`, `--dry-run`, `--force`, `--install-method`, `--repo`, `--allow-main`, `--timeout` | Checks and applies package upgrades through the detected install method, then runs embedding maintenance after successful updates. |
-| Uninstall | `uninstall` | `--purge`, `--yes-delete-all-recollectium-data`, `--dry-run` | Preserves memories and local data by default, removes Recollectium-managed completion blocks, and prints safe uninstall instructions. With `--purge`, deletes Recollectium-owned local data after confirmation. |
+| Uninstall | `uninstall` | `--purge`, `--yes-delete-all-recollectium-data`, `--dry-run` | Preserves memories and config by default, removes the derived local model cache, and removes Recollectium-managed completion blocks. In human-readable mode, compact output is short and verbose output can show live progress. Source and unknown installs report a manual package-removal hint. With `--purge`, deletes Recollectium-owned local data after confirmation. |
 
 ## Global flags
 
@@ -58,6 +58,8 @@ These can be used before most commands:
 | `--config CONFIG_PATH` | Uses a specific config file for one invocation. |
 | `--db DB_PATH` | Uses a specific SQLite database path for one invocation. |
 | `--log-level debug|info|warning|error` | Overrides logging level for one invocation. |
+| `--json` / `--human-readable` | Choose rendering. `--json` prints structured JSON and `--human-readable` prints terminal-friendly text. |
+| `--compact` / `--verbose` | Choose response detail. `--compact` trims payloads and `--verbose` expands them. |
 | `--version` | Prints the installed version. |
 
 ## Memory type buckets
@@ -83,7 +85,7 @@ Workspace memory types:
 
 ## Output contracts
 
-CLI commands that return command data print human-readable summaries to stdout by default. When the target output stream is a TTY, human-readable output uses Rich-backed ANSI color for headings, field labels, errors, and hints. Non-TTY output stays plain text. Set `cli_output` to `json` in config, or pass `--json`, for scripts and adapters. Pass `--human-readable` to force terminal-friendly summaries for one invocation. `--json` and `--human-readable` are mutually exclusive and can appear before or after the command.
+CLI commands that return command data print human-readable summaries to stdout by default. When the target output stream is a TTY, human-readable output uses Rich-backed ANSI color for headings, field labels, errors, and hints. Non-TTY output stays plain text. Set `cli_output` to `json` in config, or pass `--json`, for scripts and adapters. Pass `--human-readable` to force terminal-friendly summaries for one invocation. Use `--compact` and `--verbose` to choose response detail without changing the rendering mode. `--json` and `--human-readable` are mutually exclusive and can appear before or after the command.
 
 Protocol commands keep their machine contract regardless of `cli_output`: `completion --source`, completion candidate generation, `serve`, and `mcp-stdio` do not switch to human text.
 

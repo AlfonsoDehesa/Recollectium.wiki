@@ -1,6 +1,6 @@
 # CLI Reference
 
-The `recollectium` command is the main user-facing interface to Recollectium Core. Commands print human-readable output by default when they return command data. Use `--json` or `cli_output: json` when scripts and adapters need machine-readable output. Non-argparse runtime failures follow the same output preference on stderr.
+The `recollectium` command is the main user-facing interface to Recollectium Core. Commands print human-readable output by default when they return command data. Use `--json` or `cli_output: json` when scripts and adapters need machine-readable output. Use `--compact` or `--verbose` to choose how much response detail a command returns. Non-argparse runtime failures follow the same output preference on stderr.
 
 Global form:
 
@@ -10,7 +10,7 @@ recollectium [GLOBAL OPTIONS] COMMAND [COMMAND OPTIONS]
 
 ## Global options
 
-Global options normally go before the command. The output-format flags, `--json` and `--human-readable`, may appear before or after the command.
+Global options normally go before the command. `--json` and `--human-readable` choose rendering. `--compact` and `--verbose` choose response detail. The rendering flags may appear before or after the command.
 
 | Option | Values | What it does |
 |---|---|---|
@@ -19,6 +19,8 @@ Global options normally go before the command. The output-format flags, `--json`
 | `--log-level LEVEL` | `debug`, `info`, `warning`, `error` | Overrides the configured log level for this run only. It does not write to the config file. |
 | `--json` | none | Prints JSON success and failure output for this invocation, overriding `cli_output`. Mutually exclusive with `--human-readable`. |
 | `--human-readable` | none | Prints human-readable success and non-argparse failure output for this invocation, overriding `cli_output`. Mutually exclusive with `--json`. |
+| `--compact` | none | Prints compact response payloads for this invocation, overriding `response_verbosity`. Works with either rendering mode. |
+| `--verbose` | none | Prints full response payloads for this invocation, overriding `response_verbosity`. Works with either rendering mode. |
 | `--version` | none | Prints the installed Recollectium version and exits. |
 
 Example:
@@ -202,9 +204,9 @@ recollectium dev false
 
 `recollectium dev reset` recreates the configured seeded database from the canonical fixture. It targets `development.seeded_database_path` and does not touch the regular `database.path` database.
 
-`recollectium dev eval` runs a seeded retrieval-quality check against the development fixture. It reports five separate metrics: Exact MRR, Semantic MRR, Thematic Weighted Precision@10, Thematic Weighted Recall@10, and Ranked-set NDCG@5. Human-readable output shows phase progress and compact diagnostics. JSON output is available for automation. The eval refuses to run if the seeded database path matches the selected regular database path, including global `--db` overrides.
+`recollectium dev eval` runs a seeded retrieval-quality check against the development fixture. It reports five separate metrics: Exact MRR, Semantic MRR, Thematic Weighted Precision@10, Thematic Weighted Recall@10, and Ranked-set NDCG@5. Human-readable compact output shows the metrics summary, while `--verbose` adds the seeded database path, regular database path, preparation steps, and diagnostics. JSON output is available for automation. The eval refuses to run if the seeded database path matches the selected regular database path, including global `--db` overrides.
 
-`recollectium dev optimize-threshold` runs the seeded thematic label threshold optimizer. It loads the seeded development database, sweeps thresholds from `--start` to `--end` by `--step`, and recommends a `retrieval.match_threshold` by maximizing weighted F-beta over the labeled candidate pools. `--beta 1.0` balances precision and recall, lower beta values favor precision, and higher beta values favor recall. In human-readable mode it shows a progress bar with ETA during threshold scoring and clear phase updates before and after the sweep. The command writes a PNG graph by default, or CSV with `--format csv`; CSV to stdout keeps progress and summary text on stderr so pipes stay clean. The summary includes the recommendation, weighted precision, weighted recall, F-beta score, confuser exposure, unrelated exposure, and average returned count. It is advisory unless `--write-config` is passed.
+`recollectium dev optimize-threshold` runs the seeded thematic label threshold optimizer. It loads the seeded development database, sweeps thresholds from `--start` to `--end` by `--step`, and recommends a `retrieval.match_threshold` by maximizing weighted F-beta over the labeled candidate pools. `--beta 1.0` balances precision and recall, lower beta values favor precision, and higher beta values favor recall. In human-readable output, `--compact` shows the recommendation and metrics, while `--verbose` also shows the threshold sweep range. The command writes a PNG graph by default, or CSV with `--format csv`; CSV to stdout keeps progress and summary text on stderr so pipes stay clean. The summary includes the recommendation, weighted precision, weighted recall, F-beta score, confuser exposure, unrelated exposure, and average returned count. It is advisory unless `--write-config` is passed.
 
 Examples:
 
@@ -458,7 +460,7 @@ Checks for a newer release and upgrades using the detected install method. Witho
 recollectium uninstall [--purge] [--yes-delete-all-recollectium-data] [--dry-run]
 ```
 
-Prints safe uninstall instructions and stops managed services. By default, it preserves memories and local data. It may edit shell profile or startup files only to remove Recollectium-managed completion blocks, not arbitrary shell configuration.
+Prints safe uninstall instructions and stops managed services. By default, it preserves memories and config, but removes the Recollectium-owned derived local model cache and other derived artifacts. It may edit shell profile or startup files only to remove Recollectium-managed completion blocks, not arbitrary shell configuration. Source and unknown installs report a manual package-removal hint because safe self-removal is not supported for those install types.
 
 | Option | Required | What it does |
 |---|---:|---|
@@ -466,11 +468,14 @@ Prints safe uninstall instructions and stops managed services. By default, it pr
 | `--yes-delete-all-recollectium-data` | Required only for non-interactive purge | Confirms destructive deletion. Requires `--purge`. |
 | `--dry-run` | No | Shows planned actions without stopping services or deleting files. With `--purge`, previews deletion paths. |
 
+In human-readable mode, `--compact` prints a short uninstall sentence and `--verbose` prints the full result payload. Both can show live progress on stderr while package removal runs when the terminal supports it. JSON output stays structured and automation-safe.
+
 ## Exit behavior and output
 
 - Human-readable output is the default. When the target output stream is a TTY, human-readable output uses Rich-backed ANSI color for headings, field labels, errors, and hints. Set `cli_output` to `json` in config, or pass `--json`, when scripts or adapters need machine-readable output.
 - Pass `--json` to force JSON for one invocation, even when config prefers human-readable output. This is the safest mode for scripts and adapters.
 - `--json` and `--human-readable` are mutually exclusive and may appear before or after the command. If you need one of those strings as a literal command value, put it after `--`.
+- `--compact` and `--verbose` choose response detail. They work with either rendering mode and override `response_verbosity` for one invocation.
 - Protocol commands keep their machine contract: `completion --source`, completion candidate generation, `serve`, and `mcp-stdio` do not switch to human text.
 - Non-argparse failures follow the selected output format on stderr.
 - Validation errors usually exit `2`.

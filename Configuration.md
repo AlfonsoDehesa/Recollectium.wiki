@@ -42,6 +42,7 @@ The effective config is the built-in defaults merged with any values in your con
 {
   "version": 1,
   "cli_output": "human_readable",
+  "response_verbosity": "compact",
   "database": {
     "path": "recollectium.db"
   },
@@ -85,6 +86,8 @@ The effective config is the built-in defaults merged with any values in your con
 |---|---|---|---|---|
 | `version` | integer | `1` | `1` | Config schema version. Recollectium uses this to validate the config format. Do not change it unless a future migration says to. |
 | `cli_output` | string | `human_readable` | `human_readable`, `json` | Output format for CLI command results and non-argparse failures. Use `human_readable` for terminal-friendly summaries and errors. Human-readable output uses Rich-backed ANSI color only when the target stream is a TTY; pipes and captured output remain plain text. Use `json` for scripts and adapters. |
+| `response_verbosity` | string | `compact` | `compact`, `verbose` | Response detail for CLI command payloads. Use `compact` for shorter summaries and `verbose` for fuller payloads. Global `--compact` and `--verbose` override this setting for one invocation. |
+
 | `database.path` | string path | `recollectium.db` | relative or absolute path | SQLite database file. Relative paths resolve under the data directory. Absolute paths are used as written. |
 | `embedding.provider` | string | `builtin-fastembed` | currently `builtin-fastembed` | Embedding provider. v1 supports the built-in local FastEmbed provider. |
 | `embedding.model` | string | `BAAI/bge-base-en-v1.5` | `BAAI/bge-base-en-v1.5`, `jinaai/jina-embeddings-v2-small-en` | Embedding model name. The default BGE base profile has 768 dimensions, max tokens 512, chunk tokens 384, and overlap 64. The legacy Jina small profile has 512 dimensions, max tokens 8192, chunk tokens 6144, and overlap 512. Switching model or profile can require existing memories to be re-embedded. Recollectium runs stale-profile refreshes inline in the triggering command, API request, or MCP tool call, and exposes explicit refresh and job cleanup controls. |

@@ -133,7 +133,7 @@ If a managed API or MCP service is running, Recollectium stops it, upgrades the 
 
 ## Uninstall
 
-Safe uninstall preserves memories and local data by default. It may edit shell profile or startup files only to remove Recollectium-managed completion blocks. It does not delete arbitrary shell configuration.
+Safe uninstall preserves memories and config by default. It removes the Recollectium-owned derived local model cache and may edit shell profile or startup files only to remove Recollectium-managed completion blocks. It does not delete arbitrary shell configuration. Source and unknown installs report a manual package-removal hint because safe self-removal is not supported for those install types.
 
 ```bash
 recollectium uninstall
@@ -158,6 +158,8 @@ recollectium uninstall --purge --yes-delete-all-recollectium-data
 ```
 
 Use purge carefully. It deletes memories and cannot be undone.
+
+In human-readable mode, `--compact` prints a short uninstall sentence and `--verbose` prints the full result payload. Both can show live progress on stderr while package removal runs when the terminal supports it. JSON output stays structured and automation-safe.
 
 ## Additional setup
 
