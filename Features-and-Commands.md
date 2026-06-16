@@ -38,7 +38,7 @@ This page gives a practical map of what Recollectium can do across CLI, API, and
 | Service status | `service status` | none | Shows whether a managed service is running. |
 | Service discovery | `service discover` | none | Prints adapter-friendly endpoint, version, capability, PID, and path metadata. |
 | Restart service | `service restart` | `--type api`, `--type mcp` | Restarts the running or last-known service. Use `--type` if no service type can be inferred. |
-| Foreground API | `serve` | `--host`, `--port` | Runs the API service in the foreground for debugging or development. |
+| Foreground API | `dev serve` | `--host`, `--port` | Runs the API service in the foreground for debugging or development. |
 | MCP stdio | `mcp-stdio` | global `--db`, `--config`, `--log-level` | Runs MCP over stdin/stdout for clients that spawn tools as child processes. |
 | Embedding status | `embedding-status` | none | Shows active model profile, runtime, readiness, and recent jobs. |
 | Embedding maintenance | `embedding-maintenance` | none | Prepares the configured model and refreshes stale embeddings inline. Installers and upgrades run this automatically. |
@@ -87,7 +87,7 @@ Workspace memory types:
 
 CLI commands that return command data print human-readable summaries to stdout by default. When the target output stream is a TTY, human-readable output uses Rich-backed ANSI color for headings, field labels, errors, and hints. Non-TTY output stays plain text. Set `cli_output` to `json` in config, or pass `--json`, for scripts and adapters. Pass `--human-readable` to force terminal-friendly summaries for one invocation. Use `--compact` and `--verbose` to choose response detail without changing the rendering mode. `--json` and `--human-readable` are mutually exclusive and can appear before or after the command.
 
-Protocol commands keep their machine contract regardless of `cli_output`: `completion --source`, completion candidate generation, `serve`, and `mcp-stdio` do not switch to human text.
+Protocol commands keep their machine contract regardless of `cli_output`: `completion --source`, completion candidate generation, `dev serve`, and `mcp-stdio` do not switch to human text.
 
 Non-argparse command failures follow the same output format on stderr. In JSON mode they write a structured JSON object; in human-readable mode they write a readable message with status, detail, hint, and other fields. Validation and input errors usually exit `2`. Runtime, service, database, migration, resource, not-found, and embedding errors usually exit `1`.
 

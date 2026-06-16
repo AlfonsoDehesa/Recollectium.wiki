@@ -130,9 +130,15 @@ Verbose not-running response shape:
     "pid_file": "/run/user/1000/recollectium/service.pid",
     "discovery_file": "/run/user/1000/recollectium/service-discovery.json"
   },
-  "next_step": "Run `recollectium service start api` to start the local API service. This is the generic discovery hint; managed MCP uses `recollectium service start mcp`."
+  "stale": {
+    "pid_file_removed": true,
+    "discovery_file_removed": true
+  },
+  "next_step": "Run `recollectium service start api` to start the local API service."
 }
 ```
+
+For managed MCP startup, use `recollectium service start mcp`.
 
 `recollectium service start api` and `recollectium service start mcp` write the running response to `{runtime_dir}/service-discovery.json` after process ownership is verified. `recollectium service stop`, `recollectium service status`, and `recollectium service discover` remove stale Recollectium-owned PID and discovery files when they prove the managed process is gone.
 

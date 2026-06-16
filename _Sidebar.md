@@ -81,7 +81,7 @@
 - [workspace](CLI-Reference#workspace)
 - [config](CLI-Reference#config)
 - [service](CLI-Reference#service)
-- [serve](CLI-Reference#serve)
+- [dev serve](CLI-Reference#dev-serve)
 - [mcp-stdio](CLI-Reference#mcp-stdio)
 - [embedding commands](CLI-Reference#embedding-commands)
 - [lifecycle commands](CLI-Reference#lifecycle-commands)
@@ -97,7 +97,7 @@
 - [Discovery](Service-Management#discovery)
 - [Stop](Service-Management#stop)
 - [Restart](Service-Management#restart)
-- [Foreground serve mode](Service-Management#foreground-serve-mode)
+- [Foreground dev serve mode](Service-Management#foreground-dev-serve-mode)
 - [Runtime files](Service-Management#runtime-files)
 - [Security reminder](Service-Management#security-reminder)
 
