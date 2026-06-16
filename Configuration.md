@@ -105,7 +105,7 @@ The effective config is the built-in defaults merged with any values in your con
 | `development.seeded_database_path` | string path | `dev-seeded-memory.db` | relative or absolute path | SQLite path for the seeded development database. Relative paths resolve under the data directory. `recollectium dev reset` replaces this database with the canonical fixture. |
 | `workspace.uid_normalization` | string | `normalize` | `normalize`, `exact` | Controls workspace UID cleanup. `normalize` lowercases and slugifies workspace candidates. `exact` keeps caller-provided UIDs as-is after validation. |
 | `retrieval.protected_minimum` | integer | `3` | integer >= 0 | Keeps this many top-ranked search results before threshold filtering applies. |
-| `retrieval.match_threshold` | string, null, or number | `model_recommended_default` | `model_recommended_default`, `null`, or `0.0` to `1.0` | Match threshold for search results after the protected minimum. `model_recommended_default` uses the recommendation shipped with the active built-in embedding model, `null` disables threshold filtering, and numeric values use that exact cutoff. |
+| `retrieval.match_threshold` | string, null, or number | `model_recommended_default` | `model_recommended_default`, `null`, or `0.0` to `1.0` | Match threshold for search results after the protected minimum. `model_recommended_default` uses the recommendation shipped with the active built-in embedding model, `null` disables threshold filtering, and numeric values use that exact cutoff. For built-in models, `BAAI/bge-base-en-v1.5` recommends `0.63` and `jinaai/jina-embeddings-v2-small-en` recommends `0.78`. |
 
 ## XDG paths
 
@@ -260,7 +260,7 @@ Run the seeded threshold optimizer:
 recollectium dev optimize-threshold --format png --output threshold-sweep.png
 ```
 
-The optimizer uses checked-in thematic query-memory labels to sweep `retrieval.match_threshold` values. It writes a PNG graph by default, or CSV with `--format csv`, and marks a recommended threshold. The recommendation maximizes weighted F-beta: `--beta 1.0` balances precision and recall, lower beta values favor precision, and higher beta values favor recall. Human-readable output includes a progress bar with ETA during threshold scoring, plus the recommendation, weighted precision, weighted recall, F-beta score, confuser exposure, unrelated exposure, and average returned count. It is advisory by default; pass `--write-config` to persist the recommended threshold into `retrieval.match_threshold`.
+The optimizer uses checked-in thematic query-memory labels to sweep `retrieval.match_threshold` values. It writes a PNG graph by default, or CSV with `--format csv`, and marks a recommended threshold. The recommendation maximizes weighted F-beta. With no beta specified, the default is `--beta 0.5` for F0.5, which biases toward precision and fewer noisy matches. `--beta 1.0` is the balanced precision/recall option, and higher beta values favor recall. Human-readable output includes a progress bar with ETA during threshold scoring, plus the recommendation, weighted precision, weighted recall, F-beta score, confuser exposure, unrelated exposure, and average returned count. It is advisory by default; pass `--write-config` to persist the recommended threshold into `retrieval.match_threshold`.
 
 ```bash
 recollectium dev optimize-threshold --beta 0.5 --format csv --output precision-sweep.csv
