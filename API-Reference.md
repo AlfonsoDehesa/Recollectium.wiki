@@ -53,12 +53,12 @@ For remote or split-machine Core, point the client at the configured base URL an
 Same-machine adapters should discover the managed service with:
 
 ```bash
-recollectium service discover
+recollectium service discover --json
 ```
 
 The command exits `0` when a managed service is running, exits `1` when no service is running, and exits `2` when config or discovery metadata is invalid. It prints human-readable output on stdout by default and does not create a config file just to inspect discovery state. Use `recollectium service discover --json` in adapters and scripts.
 
-Running response shape:
+Verbose running response shape:
 
 ```json
 {
@@ -86,7 +86,7 @@ Running response shape:
 }
 ```
 
-Not-running response shape:
+Verbose not-running response shape:
 
 ```json
 {

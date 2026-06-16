@@ -66,7 +66,7 @@ Use managed HTTP mode when a client or adapter expects a long-running local MCP 
 ```bash
 recollectium service start mcp
 recollectium service status
-recollectium service discover
+recollectium service discover --json
 recollectium service stop
 ```
 
@@ -81,12 +81,12 @@ Stdio clients usually manage the MCP process themselves, so discovery is the con
 Managed MCP mode can be discovered with:
 
 ```bash
-recollectium service discover
+recollectium service discover --json
 ```
 
 The command exits `0` when a managed service is running, exits `1` when no service is running, and exits `2` when config or discovery metadata is invalid. It prints human-readable output on stdout by default and does not create a config file just to inspect discovery state. Use `recollectium service discover --json` in adapters and scripts.
 
-Running managed MCP response shape:
+Verbose running managed MCP response shape:
 
 ```json
 {
@@ -114,7 +114,7 @@ Running managed MCP response shape:
 }
 ```
 
-Not-running response shape:
+Verbose not-running response shape:
 
 ```json
 {
@@ -130,7 +130,7 @@ Not-running response shape:
     "pid_file": "/run/user/1000/recollectium/service.pid",
     "discovery_file": "/run/user/1000/recollectium/service-discovery.json"
   },
-  "next_step": "Run `recollectium service start api` to start the local API service."
+  "next_step": "Run `recollectium service start api` to start the local API service. This is the generic discovery hint; managed MCP uses `recollectium service start mcp`."
 }
 ```
 
@@ -233,7 +233,7 @@ For stdio clients, basic compatibility comes from MCP initialization and the too
 For managed MCP services, use service discovery and validation around the managed service process:
 
 ```bash
-recollectium service discover
+recollectium service discover --json
 ```
 
 When a client or adapter also uses the HTTP validation path, call the discovered `/v1/health`, `/v1/version`, and `/v1/capabilities` URLs before enabling Recollectium-backed tools.

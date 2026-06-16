@@ -43,7 +43,7 @@ Not running:
 ## Discovery
 
 ```bash
-recollectium service discover
+recollectium service discover --json
 ```
 
 Adapters should use discovery instead of hardcoding PID files, runtime paths, host, port, or service type.

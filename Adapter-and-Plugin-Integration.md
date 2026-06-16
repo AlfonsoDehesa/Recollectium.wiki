@@ -24,7 +24,7 @@ Adapters should not:
 For same-machine integrations, use:
 
 ```bash
-recollectium service discover
+recollectium service discover --json
 ```
 
 If discovery reports `not_running`, a local adapter may try:

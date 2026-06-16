@@ -334,7 +334,7 @@ Managed services run in the background and write PID and discovery files under t
 | `service start mcp` | Starts the managed HTTP MCP service. |
 | `service stop` | Stops the running managed Recollectium service, if one exists. |
 | `service status` | Prints whether a managed service is running, plus type, PID, and endpoint when available. |
-| `service discover` | Prints machine-readable discovery metadata for adapters. Exits `1` with `status: "not_running"` when no service is running. |
+| `service discover` | Prints human-readable discovery output by default. Use `service discover --json` for machine-readable adapter parsing. Exits `1` with `status: "not_running"` when no service is running. |
 | `service restart` | Restarts the currently running service or the last known service type. |
 | `service restart --type api` | Restarts API service when no running or previous service type can be inferred. |
 | `service restart --type mcp` | Same, but for MCP service. |
