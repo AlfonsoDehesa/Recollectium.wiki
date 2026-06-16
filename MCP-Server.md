@@ -140,6 +140,8 @@ Verbose not-running response shape:
 
 For managed MCP startup, use `recollectium service start mcp`.
 
+That `next_step` hint is generic discovery output, not an MCP-specific startup recommendation.
+
 `recollectium service start api` and `recollectium service start mcp` write the running response to `{runtime_dir}/service-discovery.json` after process ownership is verified. `recollectium service stop`, `recollectium service status`, and `recollectium service discover` remove stale Recollectium-owned PID and discovery files when they prove the managed process is gone.
 
 Clients and adapters should still treat Recollectium Core as the source of truth for memory rules. Workspace aliases, workspace UID normalization, memory bucket validation, archive behavior, and embedding readiness all live in Core.

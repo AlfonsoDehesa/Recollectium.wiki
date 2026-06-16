@@ -48,7 +48,7 @@ recollectium service discover --json
 
 Adapters should use discovery instead of hardcoding PID files, runtime paths, host, port, or service type.
 
-When a managed service is running, `service discover --json` returns the compact adapter payload with service type, endpoint, API prefix, health URL, version URL, capabilities URL, PID path, discovery file path, runtime directory, config path, and version information. Use `--json --verbose` when you need the full payload.
+When a managed service is running, `service discover --json` returns the compact adapter payload with `status`, `running`, `type`, `endpoint`, and `pid`, plus the validation URLs adapters use to confirm the service is healthy. Use `--verbose` when you need full paths or version metadata.
 
 When no service is running, compact `--json` discovery exits 1 and prints `status: "not_running"` output to stdout. Use `recollectium service discover --json` for adapter or script calls, and add `--verbose` when you need the full fields.
 
