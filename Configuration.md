@@ -252,7 +252,7 @@ Run the seeded retrieval-quality evaluator:
 recollectium dev eval
 ```
 
-The eval reports Exact MRR, Semantic MRR, Thematic Weighted Precision@10, Thematic Weighted Recall@10, and Ranked-set NDCG@5 as separate metrics. It is a development regression check for the seeded fixture, not a benchmark leaderboard or a user-facing quality guarantee. It refuses to run if the seeded database path matches the selected regular database path, including global `--db` overrides.
+The eval reports Exact MRR, Semantic MRR, Thematic Weighted Precision@10, Thematic Weighted Recall@10, and Ranked-set NDCG@5 as separate metrics. It is a development regression check for the seeded fixture, not a benchmark leaderboard or a user-facing quality guarantee. In a human-readable TTY, it may also show live phase and status updates on stderr, while the final summary stays on stdout and JSON output remains structured and automation-safe. It refuses to run if the seeded database path matches the selected regular database path, including global `--db` overrides.
 
 Run the seeded threshold optimizer:
 
