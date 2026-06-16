@@ -70,13 +70,13 @@ recollectium service restart --type mcp
 
 Use `--type` when no running service or stale PID metadata can identify the previous type.
 
-## Foreground serve mode
+## Foreground dev serve mode
 
 ```bash
-recollectium serve --host 127.0.0.1 --port 8765
+recollectium dev serve --host 127.0.0.1 --port 8765
 ```
 
-`serve` is useful for development and debugging. It blocks until interrupted.
+`dev serve` is useful for development and debugging. It blocks until interrupted.
 
 ## Runtime files
 

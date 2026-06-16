@@ -28,16 +28,16 @@ For adapters and normal local integrations, start the managed API service:
 recollectium service start api
 ```
 
-For foreground development or debugging, run the same API server directly:
+For foreground development or debugging, run the API server directly:
 
 ```bash
-recollectium serve
+recollectium dev serve
 ```
 
 Use global options when you need a non-default config, database, host, or port:
 
 ```bash
-recollectium --db /path/to/recollectium.db serve --host 127.0.0.1 --port 8765
+recollectium --db /path/to/recollectium.db dev serve --host 127.0.0.1 --port 8765
 ```
 
 Default connection details:
@@ -75,7 +75,7 @@ Running response shape:
   },
   "versions": {
     "service_api_version": "1",
-    "recollectium_version": "1.0.0"
+    "recollectium_version": "1.1.0"
   },
   "paths": {
     "config": "/home/user/.config/recollectium/config.json",
@@ -94,7 +94,7 @@ Not-running response shape:
   "service": null,
   "versions": {
     "service_api_version": "1",
-    "recollectium_version": "1.0.0"
+    "recollectium_version": "1.1.0"
   },
   "paths": {
     "config": "/home/user/.config/recollectium/config.json",
@@ -182,7 +182,7 @@ Response example:
 {
   "data": {
     "service_api_version": "1",
-    "recollectium_version": "1.0.0"
+    "recollectium_version": "1.1.0"
   }
 }
 ```

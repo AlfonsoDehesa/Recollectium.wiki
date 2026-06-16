@@ -26,9 +26,9 @@ Recollectium uses embedding-based semantic search, so it returns memories that a
 
 If the result set is too broad, narrow by type. Type filters are useful when the agent knows it only wants a specific bucket, such as `decision`, `configuration`, or `bug_finding`.
 
-## What is the difference between `serve` and `service start api`?
+## What is the difference between `dev serve` and `service start api`?
 
-`recollectium serve` runs the local HTTP API in the foreground. It is useful for development, debugging, and seeing logs directly in the terminal.
+`recollectium dev serve` runs the local HTTP API in the foreground. It is useful for development, debugging, and seeing logs directly in the terminal.
 
 `recollectium service start api` starts a managed background API service, writes PID and discovery metadata, and is the recommended path for adapters and plugins.
 
@@ -38,4 +38,4 @@ Yes, but treat it as an advanced setup. The API and MCP services are unauthentic
 
 ## Is the OpenCode plugin available?
 
-The OpenCode adapter is planned after v1.0.0. The Core service, CLI, API, MCP tools, workspace UID rules, and plugin contract are available as the foundation for adapter work.
+The OpenCode adapter is planned after v1.1.0. The Core service, CLI, API, MCP tools, workspace UID rules, and plugin contract are available as the foundation for adapter work.

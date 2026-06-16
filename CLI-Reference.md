@@ -339,13 +339,13 @@ Managed services run in the background and write PID and discovery files under t
 | `service restart --type api` | Restarts API service when no running or previous service type can be inferred. |
 | `service restart --type mcp` | Same, but for MCP service. |
 
-## serve
+## dev serve
 
 ```bash
-recollectium serve [--host HOST] [--port PORT]
+recollectium dev serve [--host HOST] [--port PORT]
 ```
 
-Runs the local HTTP API service in the foreground. This is useful for development and debugging. For normal adapter use, prefer `recollectium service start api`.
+Runs the local HTTP API service in the foreground for development and debugging. For managed background use, prefer `recollectium service start api`.
 
 Options:
 
