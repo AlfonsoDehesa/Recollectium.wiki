@@ -188,7 +188,7 @@
 - [Does the API have authentication?](FAQ#does-the-api-have-authentication)
 - [Which embedding model does it use?](FAQ#which-embedding-model-does-it-use)
 - [Should agents search by type first?](FAQ#should-agents-search-by-type-first)
-- [What is the difference between `serve` and `service start api`?](FAQ#what-is-the-difference-between-serve-and-service-start-api)
+- [What is the difference between `dev serve` and `service start api`?](FAQ#what-is-the-difference-between-dev-serve-and-service-start-api)
 - [Can I run Core on one machine and an agent on another?](FAQ#can-i-run-core-on-one-machine-and-an-agent-on-another)
 - [Is the OpenCode plugin available?](FAQ#is-the-opencode-plugin-available)
 

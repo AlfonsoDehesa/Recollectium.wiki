@@ -476,7 +476,7 @@ In human-readable mode, `--compact` prints a short uninstall sentence and `--ver
 - Pass `--json` to force JSON for one invocation, even when config prefers human-readable output. This is the safest mode for scripts and adapters.
 - `--json` and `--human-readable` are mutually exclusive and may appear before or after the command. If you need one of those strings as a literal command value, put it after `--`.
 - `--compact` and `--verbose` choose response detail. They work with either rendering mode and override `response_verbosity` for one invocation.
-- Protocol commands keep their machine contract: `completion --source`, completion candidate generation, `serve`, and `mcp-stdio` do not switch to human text.
+- Protocol commands keep their machine contract: `completion --source`, completion candidate generation, `dev serve`, and `mcp-stdio` do not switch to human text.
 - Non-argparse failures follow the selected output format on stderr.
 - Validation errors usually exit `2`.
 - Runtime, service, database, migration, not-found, and embedding errors usually exit `1`.
