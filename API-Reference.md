@@ -657,7 +657,7 @@ Example response:
       "query_prompt_policy": "raw"
     },
     "provider_status": "configured",
-    "model_status": "managed_by_fastembed_cache",
+    "model_status": "managed_by_recollectium_cache",
     "runtime": {
       "name": "fastembed",
       "threads": 1,

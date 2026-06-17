@@ -8,6 +8,12 @@ No. Recollectium Core is local-first. Data lives in a local SQLite database unle
 
 No. Use host-level protections if required, such as OS account permissions, encrypted home directories, encrypted volumes, full-disk encryption, and protected backups.
 
+## How do I back up or recover the database?
+
+There is no dedicated backup command in v1. For a manual backup, stop Recollectium first, then copy the data directory or the SQLite database file to a safe location.
+
+If the database is corrupted, restore that copy and start Recollectium again. If you restore an older backup, Recollectium migrates it forward automatically when it opens the database. If the database is newer than the installed build, you need a newer Recollectium release or a backup from before the newer schema was written.
+
 ## Does the API have authentication?
 
 No. The v1 API and MCP services are unauthenticated and localhost-first. Do not expose them publicly.

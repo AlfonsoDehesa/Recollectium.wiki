@@ -131,6 +131,16 @@ recollectium upgrade --install-method source
 
 If a managed API or MCP service is running, Recollectium stops it, upgrades the package, runs embedding maintenance with the upgraded code, then restarts the same service type when the upgrade succeeds. `upgrade --check` and `upgrade --dry-run` do not download models, create state, or re-embed.
 
+### Database upgrades and recovery
+
+Recollectium applies SQLite schema migrations automatically during `init`, `upgrade`, and service startup. Pending migrations run in order and only once.
+
+Upgrades are forward-only. If the database is newer than the installed Recollectium build, startup fails until you upgrade Recollectium to a build that understands the newer schema or restore a backup from before the newer schema was written. Downgrades are not supported.
+
+If a migration fails or startup is interrupted while it is applying, the failed step is rolled back and the database stays on the last successful version. After fixing the problem, rerun the same command. Recollectium resumes from the last applied migration.
+
+Before upgrading production data, stop the service and copy the Recollectium data directory or the SQLite database file somewhere safe. There is no dedicated backup command in v1. If the database becomes corrupted, restore that copy and start Recollectium again.
+
 ## Uninstall
 
 Safe uninstall preserves memories and config by default. It removes the Recollectium-owned derived local model cache and may edit shell profile or startup files only to remove Recollectium-managed completion blocks. It does not delete arbitrary shell configuration. Source and unknown installs report a manual package-removal hint because safe self-removal is not supported for those install types.

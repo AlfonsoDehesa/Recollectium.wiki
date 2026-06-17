@@ -676,7 +676,7 @@ Example result:
 ```json
 {
   "provider_status": "configured",
-  "model_status": "managed_by_fastembed_cache",
+  "model_status": "managed_by_recollectium_cache",
   "runtime": {
     "name": "fastembed",
     "threads": 4,

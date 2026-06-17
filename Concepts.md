@@ -94,3 +94,11 @@ recollectium embedding-jobs-clear --yes
 ```
 
 For normal users, this usually only matters during first install, after an upgrade, or when troubleshooting search quality. For adapter authors, these commands and the matching API endpoints are the compatibility and readiness checks for semantic memory.
+
+## Database migrations
+
+Schema migrations are applied lazily, the first time Core opens the database after an install, upgrade, or service start. That means normal service startup can trigger migration work automatically.
+
+This is safe because migrations are versioned, applied in order, and recorded as they succeed. If a migration fails, the current step rolls back and the database stays on the last successful version.
+
+If startup is waiting on migrations, let it finish before sending traffic. If startup fails, inspect the logs, stop the service, fix the problem, and rerun the same command. If the database is newer than the installed build, Core refuses to open it until you upgrade Recollectium or restore a backup from before that newer schema was written.

@@ -62,6 +62,22 @@ If needed, reset to defaults:
 recollectium config reset
 ```
 
+## Database migration failed
+
+If startup or an upgrade fails while applying a migration, stop the service and check the logs. The failed migration step rolls back, so the database stays on the last successful version.
+
+After you fix the underlying problem, rerun the same command. If the failure happened during a service start, start the service again. If it happened during upgrade, run the same upgrade command again.
+
+## Database is newer than this install
+
+Recollectium does not support downgrading to an older build after a newer schema has been written. If the database is newer than the installed version, upgrade Recollectium to a build that understands that schema or restore a backup from before the newer upgrade.
+
+## Back up or restore the database
+
+There is no dedicated backup command in v1. For a manual backup, stop the service first, then copy the Recollectium data directory or the SQLite database file to a safe location.
+
+To recover from corruption, stop Recollectium, restore that copy, then start the service again. If you restore an older backup, Recollectium will migrate it forward automatically when it opens the database.
+
 ## Service will not start
 
 Check status and logs:
