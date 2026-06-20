@@ -44,7 +44,8 @@ The effective config is the built-in defaults merged with any values in your con
   "cli_output": "human_readable",
   "response_verbosity": "compact",
   "database": {
-    "path": "recollectium.db"
+    "folder": "memory-spaces",
+    "default_memory_space": "default"
   },
   "embedding": {
     "provider": "builtin-fastembed",
@@ -88,7 +89,8 @@ The effective config is the built-in defaults merged with any values in your con
 | `cli_output` | string | `human_readable` | `human_readable`, `json` | Output format for CLI command results and non-argparse failures. Use `human_readable` for terminal-friendly summaries and errors. Human-readable output uses Rich-backed ANSI color only when the target stream is a TTY; pipes and captured output remain plain text. Use `json` for scripts and adapters. |
 | `response_verbosity` | string | `compact` | `compact`, `verbose` | Response detail for CLI command payloads. Use `compact` for shorter summaries and `verbose` for fuller payloads. Global `--compact` and `--verbose` override this setting for one invocation. |
 
-| `database.path` | string path | `recollectium.db` | relative or absolute path | SQLite database file. Relative paths resolve under the data directory. Absolute paths are used as written. |
+| `database.folder` | string path | `memory-spaces` | relative or absolute path | Folder that holds the per-memory-space databases. Relative paths resolve under the data directory. Absolute paths are used as written. |
+| `database.default_memory_space` | string | `default` | memory-space key | Default memory-space key used when commands do not specify `--memory-space`. |
 | `embedding.provider` | string | `builtin-fastembed` | currently `builtin-fastembed` | Embedding provider. v1 supports the built-in local FastEmbed provider. |
 | `embedding.model` | string | `BAAI/bge-base-en-v1.5` | `BAAI/bge-base-en-v1.5`, `jinaai/jina-embeddings-v2-small-en` | Embedding model name. The default BGE base profile has 768 dimensions, max tokens 512, chunk tokens 384, and overlap 64. The legacy Jina small profile has 512 dimensions, max tokens 8192, chunk tokens 6144, and overlap 512. Switching model or profile can require existing memories to be re-embedded. Recollectium runs stale-profile refreshes inline in the triggering command, API request, or MCP tool call, and exposes explicit refresh and job cleanup controls. |
 | `service.host` | string | `127.0.0.1` | host or IP address | Bind host for API or managed MCP service. Keep this on localhost unless you have private networking and external access controls. |
@@ -101,7 +103,7 @@ The effective config is the built-in defaults merged with any values in your con
 | `directories.cache` | string path or null | `null` | path or `null` | Cache directory override. Used for cached runtime assets. Null means use XDG defaults. |
 | `directories.logs` | string path or null | `null` | path or `null` | Logs directory override. Null means use XDG state defaults. |
 | `directories.runtime` | string path or null | `null` | path or `null` | Runtime directory override for PID and discovery files. Null means use `XDG_RUNTIME_DIR` when available, otherwise a fallback under data. |
-| `development.use_seeded_database` | boolean | `false` | `true`, `false` | Uses a separate seeded development database instead of `database.path` for normal Recollectium operations. Enable this for embedding/search/operation testing without touching your regular memory database. |
+|| `development.use_seeded_database` | boolean | `false` | `true`, `false` | Uses a separate seeded development database instead of the normal memory-space database for Recollectium operations. Enable this for embedding/search/operation testing without touching your regular memory databases. |
 | `development.seeded_database_path` | string path | `dev-seeded-memory.db` | relative or absolute path | SQLite path for the seeded development database. Relative paths resolve under the data directory. `recollectium dev reset` replaces this database with the canonical fixture. |
 | `workspace.uid_normalization` | string | `normalize` | `normalize`, `exact` | Controls workspace UID cleanup. `normalize` lowercases and slugifies workspace candidates. `exact` keeps caller-provided UIDs as-is after validation. |
 | `retrieval.protected_minimum` | integer | `3` | integer >= 0 | Keeps this many top-ranked search results before threshold filtering applies. |
@@ -116,6 +118,8 @@ When `directories.*` is null, Recollectium uses XDG-style paths:
 - Cache: `$XDG_CACHE_HOME/recollectium/`, fallback `~/.cache/recollectium/`
 - Logs: `$XDG_STATE_HOME/recollectium/logs/`, fallback `~/.local/state/recollectium/logs/`
 - Runtime: `$XDG_RUNTIME_DIR/recollectium/`, fallback inside the data directory
+
+Legacy `database.path` is rejected. Use `database.folder` and `database.default_memory_space` instead.
 
 ## Config commands
 
@@ -205,7 +209,7 @@ Checks that the config is valid and that resolved data, cache, logs, runtime, an
 
 ## Seeded development database
 
-Recollectium can switch normal operations to a pre-seeded development database for repeatable embedding and memory-operation tests. The seeded database is separate from your regular `database.path` and contains:
+Recollectium can switch normal operations to a pre-seeded development database for repeatable embedding and memory-operation tests. The seeded database is separate from your regular memory-space databases and contains:
 
 - 100 user memories across 10 topic buckets.
 - Each topic has a balanced mix of 1-, 2-, and 3-sentence memories.
@@ -236,7 +240,7 @@ Optionally choose a custom path:
 recollectium config set development.seeded_database_path '"/tmp/recollectium-dev-seed.db"'
 ```
 
-When `development.use_seeded_database` is `true`, commands and core operations use `development.seeded_database_path` instead of `database.path`. If the seeded database is missing or incomplete, Recollectium recreates it before opening the store.
+When `development.use_seeded_database` is `true`, commands and core operations use `development.seeded_database_path` instead of the normal memory-space database. If the seeded database is missing or incomplete, Recollectium recreates it before opening the store.
 
 `recollectium dev true`, `recollectium dev false`, and `recollectium dev reset` refuse to run while a managed Recollectium service is already running. Stop or restart the service around the switch so API and MCP traffic cannot keep writing to the previously opened database.
 
@@ -252,7 +256,7 @@ Run the seeded retrieval-quality evaluator:
 recollectium dev eval
 ```
 
-The eval reports Exact MRR, Semantic MRR, Thematic Weighted Precision@10, Thematic Weighted Recall@10, and Ranked-set NDCG@5 as separate metrics. It is a development regression check for the seeded fixture, not a benchmark leaderboard or a user-facing quality guarantee. In a human-readable TTY, it may also show live phase and status updates on stderr, while the final summary stays on stdout and JSON output remains structured and automation-safe. It refuses to run if the seeded database path matches the selected regular database path, including global `--db` overrides.
+The eval reports Exact MRR, Semantic MRR, Thematic Weighted Precision@10, Thematic Weighted Recall@10, and Ranked-set NDCG@5 as separate metrics. It is a development regression check for the seeded fixture, not a benchmark leaderboard or a user-facing quality guarantee. In a human-readable TTY, it may also show live phase and status updates on stderr, while the final summary stays on stdout and JSON output remains structured and automation-safe. It refuses to run if the seeded database path matches the selected regular database path.
 
 Run the seeded threshold optimizer:
 
@@ -267,7 +271,7 @@ recollectium dev optimize-threshold --beta 0.5 --format csv --output precision-s
 recollectium dev optimize-threshold --beta 2.0 --write-config
 ```
 
-The optimizer refuses to run if the seeded database path matches the selected regular database path, including global `--db` overrides.
+The optimizer refuses to run if the seeded database path matches the selected regular database path.
 
 Return to your regular memory database with one config change:
 
@@ -281,14 +285,14 @@ You can also remove the explicit setting and fall back to the default:
 recollectium config unset development.use_seeded_database
 ```
 
-`dev reset` only targets `development.seeded_database_path`. It does not touch `database.path`.
+`dev reset` only targets `development.seeded_database_path`. It does not touch the normal memory-space database.
 
 ## CLI overrides
 
 Global CLI options override config values for one invocation only:
 
 ```bash
-recollectium --db /tmp/recollectium.db list
+recollectium list --memory-space project-alpha
 recollectium --config /tmp/config.json config
 recollectium --log-level debug search-user "preferences about wording"
 recollectium --json list

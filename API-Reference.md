@@ -34,10 +34,10 @@ For foreground development or debugging, run the API server directly:
 recollectium dev serve
 ```
 
-Use global options when you need a non-default config, database, host, or port:
+Use global options when you need a non-default config, host, or port:
 
 ```bash
-recollectium --db /path/to/recollectium.db dev serve --host 127.0.0.1 --port 8765
+recollectium dev serve --host 127.0.0.1 --port 8765
 ```
 
 Default connection details:
@@ -154,6 +154,7 @@ All request bodies below are JSON objects. All successful endpoint responses cur
 - Workspace search requires `workspace_uid`.
 - Adding workspace memories requires `space="workspace"` and `workspace_uid`.
 - Adding user memories requires `space="user"` and must not include `workspace_uid`.
+- Most memory and embedding requests accept optional `memory_space_key`; omit it to use the configured default memory space.
 - Workspace filters on list are optional.
 
 Violations return `validation_error`.

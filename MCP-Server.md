@@ -45,11 +45,10 @@ Useful global options:
 
 ```bash
 recollectium --config /path/to/config.json mcp-stdio
-recollectium --db /path/to/recollectium.db mcp-stdio
 recollectium --log-level debug mcp-stdio
 ```
 
-Use `--config` when a client should use a specific Recollectium config file. Use `--db` when a client should use a specific SQLite database. Use `--log-level debug` while troubleshooting client startup, tool registration, or embedding readiness.
+Use `--config` when a client should use a specific Recollectium config file. Use `--log-level debug` while troubleshooting client startup, tool registration, or embedding readiness.
 
 If running from a source checkout during development, use the source checkout as the command context:
 
@@ -220,6 +219,7 @@ Unlike the HTTP API, MCP tool errors do not currently use the `{"error":{"code":
 - Workspace search requires `workspace_uid`.
 - Adding workspace memories requires `space="workspace"` and `workspace_uid`.
 - Adding user memories requires `space="user"` and must not include `workspace_uid`.
+- Most memory and database-backed MCP tools accept optional `memory_space_key`; omit it to use the configured default memory space.
 - Memory buckets are scope-aware. User and workspace memories have different valid buckets.
 - Workspace filters on list are optional.
 - Archived memories are hidden from default search and list behavior.

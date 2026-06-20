@@ -15,7 +15,6 @@ Global options normally go before the command. `--json` and `--human-readable` c
 | Option | Values | What it does |
 |---|---|---|
 | `--config CONFIG_PATH` | path | Uses a specific JSON config file instead of the default XDG config path. Explicit missing paths fail except for config creation commands. |
-| `--db DB_PATH` | path | Overrides `database.path` for this invocation. Useful for tests, alternate profiles, or temporary databases. |
 | `--log-level LEVEL` | `debug`, `info`, `warning`, `error` | Overrides the configured log level for this run only. It does not write to the config file. |
 | `--json` | none | Prints JSON success and failure output for this invocation, overriding `cli_output`. Mutually exclusive with `--human-readable`. |
 | `--human-readable` | none | Prints human-readable success and non-argparse failure output for this invocation, overriding `cli_output`. Mutually exclusive with `--json`. |
@@ -26,7 +25,8 @@ Global options normally go before the command. `--json` and `--human-readable` c
 Example:
 
 ```bash
-recollectium --log-level debug --db /tmp/recollectium.db list
+recollectium --log-level debug list
+recollectium list --memory-space project-alpha
 recollectium list --json
 recollectium service discover --json
 ```
@@ -34,16 +34,12 @@ recollectium service discover --json
 ## init
 
 ```bash
-recollectium init [--db DB_PATH]
+recollectium init
 ```
 
 Initializes Recollectium for first use. It creates the config file if needed, creates XDG directories, creates or migrates the SQLite database, prepares the built-in embedding model cache, and writes model readiness metadata.
 
-Options:
-
-| Option | Required | What it does |
-|---|---:|---|
-| `--db DB_PATH` | No | Initializes the given SQLite database path instead of the configured default. This is also available as global `--db` before the command. |
+This command uses the configured database folder and default memory space. It does not accept a database-path override.
 
 Notes:
 
@@ -53,17 +49,17 @@ Notes:
 ## add
 
 ```bash
-recollectium add --space user --type preference --content "I prefer concise answers."
-recollectium add --space workspace --workspace-uid my-project --type decision --content "Use SQLite for local storage."
+recollectium add --space user --memory-space project-alpha --type preference --content "I prefer concise answers."
+recollectium add --space workspace --workspace-uid my-project --memory-space project-alpha --type decision --content "Use SQLite for local storage."
 ```
 
-Adds one memory and stores an embedding for semantic search.
+Adds one memory and stores an embedding for semantic search. Use `--memory-space` to route the write to a non-default memory space.
 
 Options:
-
 | Option | Required | Values | What it does |
 |---|---:|---|---|
-| `--space SPACE` | Yes | `user`, `workspace` | Chooses where the memory belongs. User memory follows the person. Workspace memory belongs to one project or context. |
+|| `--space SPACE` | Yes | `user`, `workspace` | Chooses where the memory belongs. User memory follows the person. Workspace memory belongs to one project or context. |
+|| `--memory-space KEY` | No | Routes the write to a specific configured memory space. |
 | `--type TYPE` | Yes | user or workspace memory type | Places the memory in a bucket. User types include `fact`, `preference`, `personal_fact`, `social_context`, `goal`, `communication_style`, `note`. Workspace types include `fact`, `decision`, `task_context`, `configuration`, `bug_finding`, `note`. |
 | `--content CONTENT` | Yes | text | The memory text to store and embed. |
 | `--workspace-uid UID` | Required for workspace, forbidden for user | string | Stable workspace identifier. Use the repo name or project folder name when possible. |
@@ -75,7 +71,7 @@ Options:
 ## search-user
 
 ```bash
-recollectium search-user [--type TYPE] [--limit LIMIT] [--protected-minimum N] [--match-threshold VALUE] [--include-archived] "query"
+recollectium search-user --memory-space project-alpha [--type TYPE] [--limit LIMIT] [--protected-minimum N] [--match-threshold VALUE] [--include-archived] "query"
 ```
 
 Searches user-space memories by semantic similarity. This is the right command when the question is about the person using the agent: preferences, communication style, personal facts, durable goals, and cross-project context.
@@ -85,6 +81,7 @@ Arguments and options:
 | Name | Required | Default | What it does |
 |---|---:|---|---|
 | `query` | Yes | none | Natural language search text. Exact wording is not required because search is semantic. |
+| `--memory-space KEY` | No | Routes the search to a specific configured memory space. |
 | `--type TYPE` | No | all user types | Narrows results to one user memory bucket. Usually skip this first and add it only if results are too broad. |
 | `--limit LIMIT` | No | `20` | Maximum number of ranked results. Must be positive. |
 | `--protected-minimum N` | No | `3` | Keeps this many top-ranked results before threshold filtering applies. Must be an integer >= 0. |
@@ -94,7 +91,7 @@ Arguments and options:
 ## search-workspace
 
 ```bash
-recollectium search-workspace --workspace-uid UID [--type TYPE] [--limit LIMIT] [--protected-minimum N] [--match-threshold VALUE] [--include-archived] "query"
+recollectium search-workspace --workspace-uid UID --memory-space project-alpha [--type TYPE] [--limit LIMIT] [--protected-minimum N] [--match-threshold VALUE] [--include-archived] "query"
 ```
 
 Searches memories for one workspace. This is the right command when the question is about a repo, project, implementation detail, task, decision, bug, or configuration.
@@ -105,6 +102,7 @@ Arguments and options:
 |---|---:|---|---|
 | `query` | Yes | none | Natural language search text. |
 | `--workspace-uid UID` | Yes | none | Workspace to search. Aliases resolve to the canonical UID. |
+| `--memory-space KEY` | No | Routes the search to a specific configured memory space. |
 | `--type TYPE` | No | all workspace types | Narrows results to one workspace bucket, such as `decision` or `configuration`. |
 | `--limit LIMIT` | No | `20` | Maximum number of ranked results. Must be positive. |
 | `--protected-minimum N` | No | `3` | Keeps this many top-ranked results before threshold filtering applies. Must be an integer >= 0. |
@@ -114,7 +112,7 @@ Arguments and options:
 ## list
 
 ```bash
-recollectium list [--space SPACE] [--type TYPE] [--status STATUS] [--workspace-uid UID] [--include-archived] [--limit LIMIT]
+recollectium list [--memory-space KEY] [--space SPACE] [--type TYPE] [--status STATUS] [--workspace-uid UID] [--include-archived] [--limit LIMIT]
 ```
 
 Lists memories directly rather than semantically searching them. Use it for inspection, audits, debugging, or finding IDs.
@@ -123,6 +121,7 @@ Options:
 
 | Option | Required | What it does |
 |---|---:|---|
+| `--memory-space KEY` | No | Routes the list to a specific configured memory space. |
 | `--space SPACE` | No | Filters to `user` or `workspace`. |
 | `--type TYPE` | No | Filters to one memory type. |
 | `--status STATUS` | No | Filters by status, commonly `active` or `archived`. |
@@ -133,7 +132,7 @@ Options:
 ## get
 
 ```bash
-recollectium get MEMORY_ID
+recollectium get MEMORY_ID [--memory-space KEY]
 ```
 
 Retrieves one memory by ID and prints it as JSON. Use `list` or `search-user` / `search-workspace` first if you do not know the ID.
@@ -143,11 +142,12 @@ Arguments:
 | Argument | Required | What it does |
 |---|---:|---|
 | `MEMORY_ID` | Yes | The memory ID to fetch. |
+| `--memory-space KEY` | No | Routes the lookup to a specific configured memory space. |
 
 ## update
 
 ```bash
-recollectium update MEMORY_ID [--type TYPE] [--content CONTENT] [--metadata JSON_OR_PATH] [--source SOURCE] [--confidence SCORE] [--sensitivity LABEL]
+recollectium update MEMORY_ID [--memory-space KEY] [--type TYPE] [--content CONTENT] [--metadata JSON_OR_PATH] [--source SOURCE] [--confidence SCORE] [--sensitivity LABEL]
 ```
 
 Updates editable fields on one memory. Updating `--content` regenerates that memory's embedding.
@@ -157,6 +157,7 @@ Arguments and options:
 | Name | Required | What it does |
 |---|---:|---|
 | `MEMORY_ID` | Yes | Memory to update. |
+| `--memory-space KEY` | No | Routes the update to a specific configured memory space. |
 | `--type TYPE` | No | Replaces the memory type bucket. |
 | `--content CONTENT` | No | Replaces the memory text and regenerates the embedding. |
 | `--metadata JSON_OR_PATH` | No | Replaces metadata with a JSON object, either inline or from `@path/to/file.json`. |
@@ -169,7 +170,7 @@ Use `recollectium upgrade` for package upgrades. `recollectium update` is only f
 ## archive
 
 ```bash
-recollectium archive MEMORY_ID
+recollectium archive MEMORY_ID [--memory-space KEY]
 ```
 
 Marks a memory as archived. Archived memories are not hard-deleted, but they are hidden from normal list and search results unless you pass `--include-archived` to the relevant command.
@@ -179,16 +180,17 @@ Arguments:
 | Argument | Required | What it does |
 |---|---:|---|
 | `MEMORY_ID` | Yes | Memory to archive. |
+| `--memory-space KEY` | No | Routes the archive to a specific configured memory space. |
 
 ## db-status
 
 ```bash
-recollectium db-status
+recollectium db-status [--memory-space KEY]
 ```
 
-Shows database schema migration status as JSON for the selected database. It initializes the database if needed and reports current and pending schema versions.
+Shows database schema migration status as JSON for the selected memory space. It initializes the database if needed and reports current and pending schema versions.
 
-Use global `--db DB_PATH` before the command to inspect a non-default database.
+Use `--memory-space KEY` before the command to inspect a non-default memory space.
 
 ## dev
 
@@ -202,9 +204,9 @@ recollectium dev false
 
 `recollectium dev true` routes future Recollectium activity to the seeded development database. The fixture contains 100 user memories across 10 topic buckets and 90 workspace memories across 3 workspaces. Each workspace has three 10-memory themes for retrieval evaluation, stored in `dev_theme` metadata.
 
-`recollectium dev reset` recreates the configured seeded database from the canonical fixture. It targets `development.seeded_database_path` and does not touch the regular `database.path` database.
+`recollectium dev reset` recreates the configured seeded database from the canonical fixture. It targets `development.seeded_database_path` and does not touch the normal memory-space database.
 
-`recollectium dev eval` runs a seeded retrieval-quality check against the development fixture. It reports five separate metrics: Exact MRR, Semantic MRR, Thematic Weighted Precision@10, Thematic Weighted Recall@10, and Ranked-set NDCG@5. Human-readable compact output shows the metrics summary, while `--verbose` adds the seeded database path, regular database path, preparation steps, and diagnostics. In a human-readable TTY, it may also show live phase and status updates on stderr, while the final summary stays on stdout and JSON output remains structured and automation-safe. The eval refuses to run if the seeded database path matches the selected regular database path, including global `--db` overrides.
+`recollectium dev eval` runs a seeded retrieval-quality check against the development fixture. It reports five separate metrics: Exact MRR, Semantic MRR, Thematic Weighted Precision@10, Thematic Weighted Recall@10, and Ranked-set NDCG@5. Human-readable compact output shows the metrics summary, while `--verbose` adds the seeded database path, regular database path, preparation steps, and diagnostics. In a human-readable TTY, it may also show live phase and status updates on stderr, while the final summary stays on stdout and JSON output remains structured and automation-safe. The eval refuses to run if the seeded database path matches the selected regular database path.
 
 `recollectium dev optimize-threshold` runs the seeded thematic label threshold optimizer. It loads the seeded development database, sweeps thresholds from `--start` to `--end` by `--step`, and recommends a `retrieval.match_threshold` by maximizing weighted F-beta over the labeled candidate pools. With no beta specified, the default is `--beta 0.5` for F0.5, which biases toward precision and fewer noisy matches. `--beta 1.0` is the balanced precision/recall option, and higher beta values favor recall. In human-readable output, `--compact` shows the recommendation and metrics, while `--verbose` also shows the threshold sweep range. The command writes a PNG graph by default, or CSV with `--format csv`; CSV to stdout keeps progress and summary text on stderr so pipes stay clean. The summary includes the recommendation, weighted precision, weighted recall, F-beta score, confuser exposure, unrelated exposure, and average returned count. It is advisory unless `--write-config` is passed.
 
@@ -362,25 +364,25 @@ recollectium mcp-stdio
 
 Runs an MCP server over stdin/stdout. This is intended for MCP clients that spawn Recollectium as a child process. The server runs for the lifetime of the client connection and does not create a PID file.
 
-Use global `--db`, `--config`, and `--log-level` before the command if needed.
+Use `--config` and `--log-level` before the command if needed.
 
 ## embedding commands
 
 ```bash
-recollectium embedding-status
-recollectium embedding-maintenance
-recollectium embedding-jobs [--job-id JOB_ID] [--state STATE] [--limit LIMIT]
-recollectium embedding-refresh [--space SPACE] [--workspace-uid UID] [--include-archived]
-recollectium embedding-jobs-clear [--state STATE]... --yes
+recollectium embedding-status [--memory-space KEY]
+recollectium embedding-maintenance [--memory-space KEY]
+recollectium embedding-jobs [--memory-space KEY] [--job-id JOB_ID] [--state STATE] [--limit LIMIT]
+recollectium embedding-refresh [--memory-space KEY] [--space SPACE] [--workspace-uid UID] [--include-archived]
+recollectium embedding-jobs-clear [--memory-space KEY] [--state STATE]... --yes
 ```
 
 ### embedding-status
 
-Prints the active local embedding profile, runtime status, startup re-embedding job reference, and recent job metadata.
+Prints the active local embedding profile, runtime status, startup re-embedding job reference, and recent job metadata. Use `--memory-space` when you want the status for a non-default memory space.
 
 ### embedding-maintenance
 
-Prepares the configured embedding model and refreshes stale or missing embeddings inline. Installers and successful package upgrades run this automatically; users can also run it after changing embedding settings or when troubleshooting model/cache state.
+Prepares the configured embedding model and refreshes stale or missing embeddings inline. Installers and successful package upgrades run this automatically; users can also run it after changing embedding settings or when troubleshooting model/cache state. Use `--memory-space` to target a non-default memory space.
 
 ### embedding-jobs
 
@@ -388,6 +390,7 @@ Lists embedding jobs or fetches one job by ID.
 
 | Option | Required | What it does |
 |---|---:|---|
+| `--memory-space KEY` | No | Routes the job lookup or listing to a specific configured memory space. |
 | `--job-id JOB_ID` | No | Fetches exactly one embedding job. Without it, the command lists jobs. |
 | `--state STATE` | No | Filters list mode by state, such as `pending`, `in_progress`, `completed`, or `failed`. |
 | `--limit LIMIT` | No | Limits list mode to a positive number of jobs. |
@@ -400,6 +403,7 @@ Forces stale memories to be re-embedded for the active embedding profile. It pro
 
 | Option | Required | What it does |
 |---|---:|---|
+| `--memory-space KEY` | No | Routes the refresh to a specific configured memory space. |
 | `--space SPACE` | No | Limits refresh to `user` or `workspace` memories. |
 | `--workspace-uid UID` | No | Limits refresh to one workspace UID. Implies workspace scope. |
 | `--include-archived` | No | Includes archived memories in the refresh candidate set. |
@@ -412,6 +416,7 @@ Deletes embedding job audit records without deleting memories or embeddings.
 
 | Option | Required | What it does |
 |---|---:|---|
+| `--memory-space KEY` | No | Routes the cleanup to a specific configured memory space. |
 | `--state STATE` | No | Deletes matching job states. Repeat for multiple states. If omitted, deletes `completed`, `failed`, and `pending`. |
 | `--yes` | Yes | Confirms deletion of job records. Required so scripts do not clear job audit records accidentally. |
 
