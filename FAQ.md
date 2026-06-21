@@ -44,4 +44,4 @@ Yes, but treat it as an advanced setup. The API and MCP services are unauthentic
 
 ## Is the OpenCode plugin available?
 
-The OpenCode adapter is planned after v1.1.0. The Core service, CLI, API, MCP tools, workspace UID rules, and plugin contract are available as the foundation for adapter work.
+The OpenCode adapter remains planned for a future release. The Core service, CLI, API, MCP tools, workspace UID rules, and plugin contract are already available as the foundation for adapter work, but this repository does not ship an OpenCode plugin implementation yet.

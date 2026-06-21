@@ -102,7 +102,7 @@ Verbose running managed MCP response shape:
   },
   "versions": {
     "service_api_version": "1",
-    "recollectium_version": "1.1.0"
+    "recollectium_version": "1.2.0"
   },
   "paths": {
     "config": "/home/user/.config/recollectium/config.json",
@@ -121,7 +121,7 @@ Verbose not-running response shape:
   "service": null,
   "versions": {
     "service_api_version": "1",
-    "recollectium_version": "1.1.0"
+    "recollectium_version": "1.2.0"
   },
   "paths": {
     "config": "/home/user/.config/recollectium/config.json",
