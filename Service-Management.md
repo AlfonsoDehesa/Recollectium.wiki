@@ -6,6 +6,7 @@ Recollectium can run as a managed service for adapters and clients, or as a fore
 
 - `api`: local HTTP JSON API with memory, workspace, embedding, health, version, and capability operations.
 - `mcp`: MCP HTTP server using SSE transport.
+- `webui`: local browser control plane for managing Core from a browser.
 
 Only one managed service runs at a time.
 
@@ -14,6 +15,7 @@ Only one managed service runs at a time.
 ```bash
 recollectium service start api
 recollectium service start mcp
+recollectium webui start
 ```
 
 Example success output:
@@ -21,6 +23,8 @@ Example success output:
 ```json
 {"endpoint":"http://127.0.0.1:8765","pid":12345,"status":"started","type":"api"}
 ```
+
+WebUI status uses the configured browser endpoint, usually `http://127.0.0.1:8766`.
 
 ## Status
 
@@ -64,6 +68,7 @@ Recollectium sends SIGTERM and waits for graceful exit. If needed, it falls back
 recollectium service restart
 recollectium service restart --type api
 recollectium service restart --type mcp
+recollectium webui restart
 ```
 
 Use `--type` when no running service or stale PID metadata can identify the previous type.
@@ -76,6 +81,14 @@ recollectium dev serve --host 127.0.0.1 --port 8765
 
 `dev serve` is useful for development and debugging. It blocks until interrupted.
 
+## Foreground WebUI serve mode
+
+```bash
+recollectium webui serve --host 127.0.0.1 --port 8766
+```
+
+`webui serve` is the foreground browser control plane for local development. It blocks until interrupted and should stay bound to localhost unless private-network controls protect the endpoint.
+
 ## Runtime files
 
 The service manager writes runtime metadata under the configured runtime directory. It includes a PID file and `service-discovery.json`.
@@ -84,4 +97,4 @@ Service stdout and stderr go to service logs in the logs directory. See [Logs](L
 
 ## Security reminder
 
-The v1 API and MCP services are unauthenticated. Keep them bound to localhost unless private networking and access controls protect the endpoint.
+The v1 API, MCP, and WebUI services are unauthenticated. Keep them bound to localhost unless private networking and access controls protect the endpoint.

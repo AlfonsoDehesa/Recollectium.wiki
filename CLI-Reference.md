@@ -222,6 +222,22 @@ recollectium dev optimize-threshold --beta 2.0 --write-config
 
 The dev switch and reset commands refuse to run while a managed Recollectium API or MCP service is running. Stop or restart the service around the switch so service traffic cannot keep using the previously opened database.
 
+## webui
+
+```bash
+recollectium webui serve [--host HOST] [--port PORT]
+recollectium webui start
+recollectium webui stop
+recollectium webui restart
+recollectium webui status
+```
+
+The WebUI is the local browser control plane for Core. It mirrors the service lifecycle shape used by the API and MCP services, but targets browser use instead of client integration.
+
+`webui serve` runs the browser control plane in the foreground for development. `webui start`, `webui stop`, `webui restart`, and `webui status` manage the background WebUI service using the configured host and port.
+
+Default host and port are `127.0.0.1` and `8766`. Keep the WebUI bound to localhost unless private-network controls protect the endpoint.
+
 ## workspace
 
 Workspace commands manage workspace UIDs, aliases, and renames.

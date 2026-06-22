@@ -18,7 +18,7 @@ The API is best for:
 
 Common API-style integration targets include OpenCode plugins, VS Code extensions, web UIs, LangChain agents, LlamaIndex agents, Semantic Kernel apps, and custom agent adapters.
 
-If an AI client supports MCP, MCP is usually the nicer agent-facing integration path because tools show up directly inside the client. If you are building an adapter, web UI, script, service integration, test harness, or anything that talks HTTP, use the API.
+If an AI client supports MCP, MCP is usually the nicer agent-facing integration path because tools show up directly inside the client. If you are building an adapter, script, service integration, test harness, or anything that talks HTTP, use the API. If you need a browser control plane, use the WebUI instead.
 
 ## Run the API server
 
@@ -47,6 +47,8 @@ Default connection details:
 - Service API version: `1`
 
 For remote or split-machine Core, point the client at the configured base URL and still call `/v1/health`, `/v1/version`, and `/v1/capabilities` before enabling memory operations. Remote access should use private networking with external access controls. The API does not add authentication in v1.
+
+The WebUI uses the same local-first service contract and security posture, but its browser-facing workflow is documented separately in [WebUI](WebUI).
 
 ## Discovery and compatibility
 

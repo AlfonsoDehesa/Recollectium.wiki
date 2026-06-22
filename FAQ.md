@@ -16,7 +16,11 @@ If the database is corrupted, restore that copy and start Recollectium again. If
 
 ## Does the API have authentication?
 
-No. The v1 API and MCP services are unauthenticated and localhost-first. Do not expose them publicly.
+No. The v1 API, MCP, and WebUI services are unauthenticated and localhost-first. Do not expose them publicly.
+
+## Does the WebUI have authentication?
+
+No. The WebUI is a local browser control plane and uses the same unauthenticated local service contract as Core. Keep it on `127.0.0.1` unless you intentionally add private-network controls.
 
 ## Which embedding model does it use?
 
@@ -37,6 +41,10 @@ If the result set is too broad, narrow by type. Type filters are useful when the
 `recollectium dev serve` runs the local HTTP API in the foreground. It is useful for development, debugging, and seeing logs directly in the terminal.
 
 `recollectium service start api` starts a managed background API service, writes PID and discovery metadata, and is the recommended path for adapters and plugins.
+
+## What is the difference between the WebUI and the API or MCP?
+
+The WebUI is the browser control plane for local operators. The API is for HTTP clients and scripts, and MCP is for agent clients that support Model Context Protocol. All three talk to the same Core.
 
 ## Can I run Core on one machine and an agent on another?
 

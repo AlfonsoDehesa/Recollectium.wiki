@@ -81,5 +81,6 @@ recollectium service stop
 - Configure paths and service settings: [Configuration](Configuration)
 - Use every command: [CLI Reference](CLI-Reference)
 - Run API or MCP services: [Service Management](Service-Management)
+- Open the browser control plane: [WebUI](WebUI)
 - Connect an MCP client: [MCP Server](MCP-Server)
 - Call the local HTTP API: [API Reference](API-Reference)

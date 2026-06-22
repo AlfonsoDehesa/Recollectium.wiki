@@ -22,6 +22,7 @@ Recollectium is not just a helper database for one agent. It is a portable memor
 - [Concepts](Concepts): user memory, workspace memory, semantic recall, aliases, and embeddings.
 - [CLI Reference](CLI-Reference): all commands and flags.
 - [API Reference](API-Reference): local HTTP API calls, parameters, responses, and errors.
+- [WebUI](WebUI): local browser control plane for managing Core from a browser.
 - [MCP Server](MCP-Server): MCP modes and tool contracts.
 - [Troubleshooting](Troubleshooting): common install, PATH, config, service, API, and MCP fixes.
 

@@ -85,6 +85,7 @@ Check status and logs:
 ```bash
 recollectium service status
 recollectium service discover
+recollectium webui status
 ```
 
 Look in the logs directory. See [Logs](Logs).
@@ -98,6 +99,13 @@ Change the service port:
 ```bash
 recollectium config set service.port 9090
 recollectium service restart --type api
+```
+
+If the WebUI port is busy, change the WebUI port instead:
+
+```bash
+recollectium config set webui.port 8767
+recollectium webui restart
 ```
 
 ## Search returns unexpected results
@@ -140,6 +148,15 @@ recollectium service start api
 curl http://127.0.0.1:8765/v1/health
 ```
 
+## WebUI cannot connect
+
+Start the WebUI and confirm its status:
+
+```bash
+recollectium webui start
+recollectium webui status
+```
+
 ## Unsafe host binding warning
 
-If you changed `service.host` to `0.0.0.0`, a LAN IP, or a VPN IP, remember that v1 services are unauthenticated. Use private networking and external access controls.
+If you changed `service.host` or the WebUI host to `0.0.0.0`, a LAN IP, or a VPN IP, remember that v1 services are unauthenticated. Use private networking and external access controls.

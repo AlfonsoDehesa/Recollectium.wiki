@@ -98,8 +98,19 @@
 - [Stop](Service-Management#stop)
 - [Restart](Service-Management#restart)
 - [Foreground dev serve mode](Service-Management#foreground-dev-serve-mode)
+- [Foreground WebUI serve mode](Service-Management#foreground-webui-serve-mode)
 - [Runtime files](Service-Management#runtime-files)
 - [Security reminder](Service-Management#security-reminder)
+
+</details>
+
+<details>
+<summary><a href="WebUI">WebUI</a></summary>
+
+- [Start, stop, restart, status](WebUI#start-stop-restart-status)
+- [Default host and port](WebUI#default-host-and-port)
+- [Local-first security warning](WebUI#local-first-security-warning)
+- [What the WebUI can do](WebUI#what-the-webui-can-do)
 
 </details>
 
@@ -139,6 +150,7 @@
 - [Operations](API-Reference#operations)
 - [Errors](API-Reference#errors)
 - [Security reminder](API-Reference#security-reminder)
+- [WebUI](WebUI)
 
 </details>
 
@@ -186,6 +198,7 @@
 - [Is Recollectium cloud-hosted?](FAQ#is-recollectium-cloud-hosted)
 - [Does Recollectium encrypt the database?](FAQ#does-recollectium-encrypt-the-database)
 - [Does the API have authentication?](FAQ#does-the-api-have-authentication)
+- [Does the WebUI have authentication?](FAQ#does-the-webui-have-authentication)
 - [Which embedding model does it use?](FAQ#which-embedding-model-does-it-use)
 - [Should agents search by type first?](FAQ#should-agents-search-by-type-first)
 - [What is the difference between `dev serve` and `service start api`?](FAQ#what-is-the-difference-between-dev-serve-and-service-start-api)

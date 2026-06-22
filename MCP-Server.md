@@ -18,7 +18,9 @@ MCP is best for:
 
 Common stdio MCP clients include Claude Code, Claude Desktop, Cursor, and OpenCode. Common HTTP MCP clients or tools include MCP Inspector, OpenAI Agents SDK, and remote MCP gateways.
 
-If you are building an adapter, web UI, script, service integration, test harness, or anything that talks HTTP directly, use the API instead. If your client supports MCP tools and the integration is agent-facing, MCP is usually the nicer path.
+If you are building an adapter, script, service integration, test harness, or anything that talks HTTP directly, use the API instead. If your client supports MCP tools and the integration is agent-facing, MCP is usually the nicer path.
+
+The browser control plane is documented separately in [WebUI](WebUI). It is local-first and unauthenticated like the API and MCP services.
 
 ## Run the MCP server
 
